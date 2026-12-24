@@ -1,0 +1,44 @@
+/* A compact line-map masthead leaves room for staff controls at desktop widths. */
+[hidden]{display:none!important}
+.nav-wrap{width:min(1300px,calc(100% - 48px))}
+.main-nav>a{padding-inline:10px}
+.brand small{font-size:12px;letter-spacing:.04em}
+#system-message{padding:1rem 5%;background:#fff2e5;color:#802f0a;text-align:center}
+.example-row button,.admin-head a{min-height:38px}
+#own-cases{margin-top:16px}
+#own-cases:empty{display:none}
+.admin-head{flex-wrap:wrap;gap:14px}
+#case-totals{margin:12px 0 18px;line-height:1.65;font-weight:650;color:var(--navy)}
+#admin-body td{overflow-wrap:anywhere}
+#admin-body .sample-flag{display:block;color:#913906;font-size:.875rem}
+.nav-wrap .brand-mark{flex:none}
+.account-page .form-card{max-width:520px}
+.demo-info{font-size:.875rem;line-height:1.55;color:#526479;margin-top:.75rem}
+.notice-card h2,.access-item h3,.business-card h3,.notice-card p,.ticket-result-card p{overflow-wrap:anywhere}
+@media (min-width:1161px) and (max-width:1350px){
+  .nav-wrap{gap:10px}
+  .main-nav>a{padding-inline:7px;font-size:.875rem}
+  .brand strong{font-size:1rem}
+  .main-nav{gap:3px}
+}
+@media (max-width:540px){
+  .nav-wrap{width:calc(100% - 32px);gap:6px}
+  .nav-wrap .brand{min-width:0;flex-shrink:1;gap:8px}
+  .brand strong{font-size:.9rem}
+  .brand small{font-size:.75rem;letter-spacing:0}
+  .main-nav>a{font-size:1rem}
+}
+@media (max-width:370px){.brand small{display:none}.brand strong{max-width:165px}}
+@media print{.site-header,.alert-strip,.site-footer,.review-filters,.view-switch{display:none!important}}
+
+#ev-report,.ev-row,.ev-faq,.briefings,.ev-dialog{overflow-wrap:anywhere}
+#ev-schedule .ev-location{line-height:1.4}
+@media(max-width:540px){
+  .alert-strip .alert-scroll>span{font-size:13px}
+  .hero-copy h1{font-size:clamp(2rem,8.4vw,2.7rem);letter-spacing:-.035em}
+  .hero-copy .hero-search input{font-size:16px}
+}
+@media(min-width:1161px) and (max-width:1280px){
+  html[lang="ms"] .nav-wrap{gap:6px}
+  html[lang="ms"] .main-nav>a{padding-inline:5px}
+}

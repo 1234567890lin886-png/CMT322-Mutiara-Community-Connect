@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A2540">
+  <title>Feedback | Penang LRT Mutiara community platform</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script src="i18n.js" defer></script>
+  <script src="core.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body data-page="feedback">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Mutiara community platform home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span>
+          <strong>Mutiara Community Connect</strong>
+          <small>Penang LRT · Student demo</small>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="index">Overview</a>
+        <a href="schedule.html" data-nav="schedule">Schedule</a>
+        <a href="access.html" data-nav="access">Access</a>
+        <a href="feedback.html" data-nav="feedback">Feedback</a>
+        <a href="tracker.html" data-nav="tracker">Cases</a>
+          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+        <details class="language-switch">
+          <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
+          <div class="language-options" role="group" aria-label="Language switch">
+            <button type="button" data-lang="zh" aria-label="Chinese" title="Chinese" aria-pressed="false">ZH</button>
+            <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ms" aria-label="Bahasa Melayu" title="Bahasa Melayu" aria-pressed="false">BM</button>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <div class="alert-strip" id="alert-strip" role="region" aria-label="Traffic notice">
+    <span class="alert-label">Sample notice</span>
+    <div class="alert-scroll">
+      <span>Sample overnight works · Jalan Sultan Azlan Shah, 22:00–05:00. <a href="schedule.html?notice=n2">View details</a></span>
+    </div>
+    <button type="button" id="close-alert" aria-label="Dismiss traffic notice">×</button>
+  </div>
+  <main hidden id="feedback-main">
+    <section class="page-intro container">
+      <div class="eyebrow">COMMUNITY FEEDBACK</div>
+      <h1>Tell us what needs improving.</h1>
+      <p>Provide the location and details. The system will create a trackable community feedback case. For immediate danger, contact on-site staff or local emergency services.</p>
+    </section>
+    <section class="container section-tight feedback-layout">
+      <p class="demo-info">Classroom demo. Use fictional details only. Do not upload personal images.</p>
+      <form id="feedback-form" class="form-card" novalidate>
+        <div class="form-section">
+          <div class="form-number">01</div>
+          <div>
+            <h2>About you</h2>
+            <p>So we can identify and follow up on your report.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="reporter-name">Name <b>*</b></label>
+            <input id="reporter-name" name="name" autocomplete="name" required placeholder="Your name">
+            <small class="error" id="error-name"></small>
+          </div>
+          <div class="field">
+            <label for="reporter-contact">Email or phone <b>*</b></label>
+            <input id="reporter-contact" name="contact" autocomplete="email" required placeholder="name@domain.com or +60 number">
+            <small class="error" id="error-contact"></small>
+          </div>
+        </div>
+        <fieldset class="role-field">
+          <legend>Your role <b>*</b></legend>
+          <div class="choice-row">
+            <label><input type="radio" name="role" value="Resident" required> Resident</label>
+            <label><input type="radio" name="role" value="Commuter"> Commuter</label>
+            <label><input type="radio" name="role" value="Local Business Owner"> Local business owner</label>
+            <label><input type="radio" name="role" value="Other Public"> Other member of the public</label>
+          </div>
+          <small class="error" id="error-role"></small>
+        </fieldset>
+        <div class="form-section second">
+          <div class="form-number">02</div>
+          <div>
+            <h2>Location and issue</h2>
+            <p>Provide a recognisable location.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="report-station">Related station <b>*</b></label>
+            <select id="report-station" name="station" required>
+              <option value="">Select a station</option>
+            </select>
+            <small class="error" id="error-station"></small>
+          </div>
+          <div class="field">
+            <label for="report-road">Road section <b>*</b></label>
+            <select id="report-road" name="road" required>
+              <option value="">Select a road</option>
+            </select>
+            <small class="error" id="error-road"></small>
+          </div>
+          <div class="field" id="unlisted-location-field" hidden>
+            <label for="unlisted-location">Other location or road <b>*</b></label>
+            <input id="unlisted-location" name="unlistedLocation" maxlength="160">
+            <small class="error" id="error-unlistedLocation"></small>
+          </div>
+          <div class="field">
+            <label for="report-landmark">Exact location or landmark <b>*</b></label>
+            <input id="report-landmark" name="landmark" maxlength="160" required>
+            <small class="error" id="error-landmark"></small>
+          </div>
+          <div class="field">
+            <label for="incident-at">Incident date and time <b>*</b></label>
+            <input id="incident-at" name="incidentAt" type="datetime-local" required>
+            <small class="error" id="error-incidentAt"></small>
+          </div>
+          <div class="field">
+            <label for="report-category">Issue category <b>*</b></label>
+            <select id="report-category" name="category" required>
+              <option value="">Select a category</option>
+              <option value="封路标志不清">Unclear road closure signs</option>
+              <option value="人行道受阻">Blocked pedestrian route</option>
+              <option value="商铺入口被挡">Shop entrance blocked</option>
+              <option value="施工噪音与粉尘">Construction noise and dust</option>
+              <option value="安全隐患">Safety hazard</option>
+            </select>
+            <small class="error" id="error-category"></small>
+          </div>
+          <div class="field">
+            <label for="report-urgency">Urgency <b>*</b></label>
+            <select id="report-urgency" name="urgency" required>
+              <option value="">Select urgency</option>
+              <option value="一般咨询">General enquiry</option>
+              <option value="中度影响">Moderate impact</option>
+              <option value="紧急安全问题">Urgent safety issue</option>
+            </select>
+            <small class="error" id="error-urgency"></small>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="report-description">Details <b>*</b></label>
+          <textarea id="report-description" name="description" rows="5" minlength="15"
+            maxlength="1000" required
+            placeholder="Describe the exact location, time and impact on access or business…"></textarea>
+          <div class="field-help">
+            <small class="error" id="error-description"></small>
+            <small id="description-count">0 / 1000</small>
+          </div>
+        </div>
+        <div class="field full">
+          <label for="report-photo">Site photo (optional)</label>
+          <label class="upload-box" for="report-photo">
+            <span>＋</span>
+            <strong>Choose an image</strong>
+            <small>Choose a JPG, PNG or WebP image up to 8 MB. The image will be resized automatically.</small>
+          </label>
+          <input id="report-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+          <div id="photo-preview" class="photo-preview" hidden></div>
+          <small class="error" id="error-photo"></small>
+        </div>
+        <div class="form-submit">
+          <p>Submitting generates a case ID.</p>
+          <button class="button orange" type="submit">Submit feedback and create a case</button>
+        </div>
+      </form>
+      <aside class="help-panel">
+        <span class="eyebrow">WHAT HAPPENS NEXT</span>
+        <h2>One report, four steps</h2>
+        <ol>
+          <li>
+            <strong>Community submission</strong>
+            <span>Get a case ID immediately</span>
+          </li>
+          <li>
+            <strong>Project team verification</strong>
+            <span>Verify the location and report</span>
+          </li>
+          <li>
+            <strong>Agency coordination</strong>
+            <span>Coordinate the response</span>
+          </li>
+          <li>
+            <strong>Reply and remedy</strong>
+            <span>View the outcome in the tracker</span>
+          </li>
+        </ol>
+        <a href="tracker.html" class="text-link">Already have a case? Track it ↗</a>
+      </aside>
+    </section>
+  </main>
+  <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title">
+    <div class="success-mark">✓</div>
+    <span class="eyebrow">Case saved</span>
+    <h2 id="success-title">Feedback recorded</h2>
+    <p>Save this case ID to check progress.</p>
+    <div class="ticket-number" id="success-ticket"></div>
+    <div class="dialog-actions">
+      <button class="button subtle" type="button" id="copy-ticket">Copy case ID</button>
+      <a class="button teal" id="go-tracker" href="tracker.html">Track this case →</a>
+      <button class="button subtle" type="button" id="new-feedback">Submit another report</button>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Mutiara Community Connect</a>
+        <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Line Overview</a>
+        <a href="schedule.html">Construction Schedule</a>
+        <a href="access.html">Access Guide</a>
+        <a href="feedback.html">Submit Feedback</a>
+        <a href="tracker.html">Case Tracking</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
+        <a href="credits.txt">Credits</a>
+    </div>
+  </footer>
+</body>
+</html>
