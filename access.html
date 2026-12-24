@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0A2540">
+    <title>Access guide | Penang LRT Mutiara community platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="i18n.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="access">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span>
+            <strong>Mutiara Community Connect</strong>
+            <small>Construction and local access</small>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" data-nav="index">Line Overview</a>
+          <a href="schedule.html" data-nav="schedule">Construction Schedule</a>
+          <a href="access.html" data-nav="access">Access Guide</a>
+          <a href="feedback.html" data-nav="feedback">Submit Feedback</a>
+          <a href="tracker.html" data-nav="tracker">Case Tracking</a>
+          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+          <details class="language-switch">
+            <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
+            <div class="language-options" role="group" aria-label="Language switch">
+              <button type="button" data-lang="zh" aria-label="Chinese" title="Chinese" aria-pressed="false">ZH</button>
+              <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ms" aria-label="Bahasa Melayu" title="Bahasa Melayu" aria-pressed="false">BM</button>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <div class="alert-strip" id="alert-strip" role="region" aria-label="Traffic notice">
+      <span class="alert-label">Traffic alert</span>
+      <div class="alert-scroll">
+        <span>Sample overnight works · Jalan Sultan Azlan Shah, 22:00–05:00. <a href="schedule.html?notice=n2">View details →</a></span>
+      </div>
+      <button type="button" id="close-alert" aria-label="Dismiss traffic notice">×</button>
+    </div>
+    <main>
+      <section class="page-intro container">
+        <div class="eyebrow">PEDESTRIAN &amp; BUSINESS ACCESS</div>
+        <h1>Access that works for everyone.</h1>
+        <p>Walking routes, step-free access and shop entrances during construction, organised around everyday needs.</p>
+      </section>
+      <section class="container section-tight">
+        <div class="access-filter">
+          <label for="access-area">Area</label>
+          <select id="access-area">
+            <option value="">All areas</option>
+            <option value="komtar">KOMTAR</option>
+            <option value="macallum">Macallum</option>
+            <option value="jelutong">Jelutong</option>
+            <option value="usm">Gelugor / USM</option>
+            <option value="bayan-baru">Bayan Baru</option>
+          </select>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Access guide views">
+          <button id="tab-pedestrian" type="button" role="tab" aria-controls="panel-pedestrian" aria-selected="true">Pedestrian route changes</button>
+          <button id="tab-business" type="button" role="tab" aria-controls="panel-business" aria-selected="false">Local shops and how to reach them</button>
+        </div>
+        <div id="panel-pedestrian" role="tabpanel" aria-labelledby="tab-pedestrian">
+          <div class="panel-heading">
+            <div>
+              <h2>Safe pedestrian routes</h2>
+              <p>Look for barrier openings and marshals. At night, use signed, lit routes.</p>
+            </div>
+            <span class="pill teal-pill">3 sample access updates</span>
+          </div>
+          <div id="pedestrian-list" class="access-list"></div>
+        </div>
+        <div id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2>Shop opening information and access</h2>
+              <p>Browse sample shop entrances and parking options.</p>
+            </div>
+            <span class="pill teal-pill">4 sample businesses</span>
+          </div>
+          <div id="business-list" class="business-grid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html">Mutiara Community Connect</a>
+          <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Line Overview</a>
+          <a href="schedule.html">Construction Schedule</a>
+          <a href="access.html">Access Guide</a>
+          <a href="feedback.html">Submit Feedback</a>
+          <a href="tracker.html">Case Tracking</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
+      </div>
+    </footer>
+  </body>
+</html>
