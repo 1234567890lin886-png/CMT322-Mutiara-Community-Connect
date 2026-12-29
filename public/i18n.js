@@ -1,7 +1,69 @@
-/* Offline Chinese, English and Bahasa Melayu interface translations. */
+/* Offline Chinese, English and Bahasa Melayu interface translations (Enhanced v2.2). */
 (() => {
   'use strict';
   const rows = `
+重看开场¦Replay intro¦Ulang intro
+槟城轻快铁 · 珍珠线¦Penang LRT · Mutiara Line¦LRT Pulau Pinang · Laluan Mutiara
+29.67 公里¦29.67 km¦29.67 km
+20 个规划站¦20 planned stations¦20 stesen yang dirancang
+2 个预留站¦2 provisional sites¦2 stesen simpanan
+进入平台¦Enter platform¦Masuk portal
+站名或站号¦Name or code¦Nama atau kod
+向上翻页¦Scroll up one page¦Tatal ke atas satu halaman
+向下翻页¦Scroll down one page¦Tatal ke bawah satu halaman
+搜索站名或站号¦Search by station name or code¦Cari nama atau kod stesen
+没有匹配的站点¦No matching stations¦Tiada stesen sepadan
+显示全部站点¦Show all stations¦Papar semua stesen
+在地图上定位¦Locate on map¦Cari pada peta
+跨海支线 · 由 S19 分出¦Cross-sea branch from S19¦Cabang rentas laut dari S19
+模拟通告生效中¦Active sample notice¦Notis simulasi aktif
+问题反馈¦Report an issue¦Laporkan isu
+本站暂无模拟施工或通行更新¦No sample works or access updates here¦Tiada kemas kini simulasi kerja atau akses di sini
+站点通告¦Station notices¦Notis stesen
+在地图上查看此路线¦Show route on map¦Papar laluan pada peta
+地图视图¦Map view¦Paparan peta
+地理地图¦Geographic map¦Peta geografi
+线路示意图¦Line diagram¦Rajah laluan
+定位¦Locate¦Cari lokasi
+放大¦Zoom in¦Zum masuk
+缩小¦Zoom out¦Zum keluar
+显示全线¦Show entire line¦Papar seluruh laluan
+拖动地图平移，用鼠标滚轮或加减键缩放。¦Drag to pan. Use the mouse wheel or the plus and minus keys to zoom.¦Seret untuk menggerakkan peta. Gunakan roda tetikus atau kekunci tambah dan tolak untuk zum.
+站点详情 ↓¦Station details ↓¦Butiran stesen ↓
+槟岛段¦Island line¦Laluan pulau
+跨海支线¦Cross-sea branch¦Cabang rentas laut
+线路和站址为约略位置，不代表车站出入口。¦Approximate alignment and station sites. Not entrances.¦Jajaran dan tapak stesen adalah anggaran, bukan pintu masuk.
+官方站址图 ↗¦Official site plan ↗¦Pelan tapak rasmi ↗
+沿线概览¦Corridor overview¦Gambaran laluan
+沿途影响查询¦Trip check¦Semakan perjalanan
+模拟时段¦Simulation time of day¦Waktu simulasi
+模拟 11 月 2 日的施工影响¦Play 24-hour corridor simulation¦Mainkan simulasi laluan 24 jam
+模拟 · 11 月 2 日¦Demo · 2 Nov¦Demo · 2 Nov
+沿线有高优先级通告，请查看详情。¦High-priority notices along this route. Check the details below.¦Terdapat notis keutamaan tinggi di laluan ini. Semak butiran di bawah.
+沿线有施工通告，请查看详情。¦Construction notices along this route. Check the details below.¦Terdapat notis kerja di laluan ini. Semak butiran di bawah.
+珍珠线规划图¦Mutiara Line plan¦Pelan Laluan Mutiara
+线路示意图，非等比例¦Schematic · Not to scale¦Skematik · Tidak mengikut skala
+预留站¦Provisional¦Simpanan
+换乘站¦Interchange¦Pertukaran
+规划站¦Planned¦Dirancang
+查看全线 20 个规划站和 2 个预留站的模拟施工通告、步行绕行和社区说明会。¦Explore sample roadworks, walking detours and briefings across 20 planned stations and 2 provisional sites.¦Semak contoh kerja jalan, lencongan pejalan kaki dan taklimat di 20 stesen yang dirancang dan 2 stesen simpanan.
+规划站点（含 2 个预留站）¦Sites including 2 provisional¦Lokasi termasuk 2 stesen simpanan
+在五条路站（S19）换乘。¦Change at Macallum (S19).¦Tukar di Macallum (S19).
+行程包含预留站址，仅供施工影响查询。¦Includes provisional sites for construction checks only.¦Termasuk tapak simpanan untuk semakan kerja sahaja.
+规划线路，尚未运营。施工时段示例取自 2026 年 11 月 2 日。¦Planned line, not yet in service. Sample time windows use 2 November 2026.¦Laluan belum beroperasi. Contoh waktu menggunakan 2 November 2026.
+当前筛选条件下没有匹配的通告。¦No matching notices for this selection.¦Tiada notis yang sepadan dengan pilihan ini.
+暂无通告¦No notices¦Tiada notis
+仅供课程演示，实际路况请查阅官方通告。¦Student demo. Check official notices for actual road conditions.¦Demo pelajar. Semak notis rasmi untuk keadaan jalan sebenar.
+站点信息¦Station information¦Maklumat stesen
+相邻站点¦Adjacent sites¦Lokasi bersebelahan
+站点类型¦Station type¦Jenis stesen
+选择站点¦Select station¦Pilih stesen
+示例道路或工区¦Example road or work area¦Contoh jalan atau kawasan kerja
+槟岛¦Penang Island¦Pulau Pinang
+威省¦Seberang Perai¦Seberang Perai
+上一站（按编号）¦Previous by code¦Kod sebelumnya
+下一站（按编号）¦Next by code¦Kod seterusnya
+站号、站名或道路¦Code, station or road¦Kod, stesen atau jalan
 珍珠线 · 社区连线¦Mutiara Community Connect¦Komuniti Laluan Mutiara
 社区施工与通行¦Construction and local access¦Kerja dan akses komuniti
 珍珠线¦Mutiara Line¦Laluan Mutiara
@@ -26,88 +88,57 @@
 语言切换 / Language / Bahasa¦Language switch¦Tukar bahasa
 交通提醒¦Traffic alert¦Makluman trafik
 紧急交通通告¦Urgent traffic notice¦Notis trafik segera
+通告¦Notice¦Notis
+交通通告¦Traffic notice¦Notis trafik
+搜索¦Search¦Cari
 关闭交通通告¦Dismiss traffic notice¦Tutup notis trafik
-紧急通告：Jalan Sultan Azlan Shah 夜间高架桥吊装，22:00–05:00 请按现场标志绕行。¦Urgent notice: Overnight viaduct lifting on Jalan Sultan Azlan Shah, 22:00–05:00. Follow on-site diversion signs.¦Notis segera: Kerja mengangkat struktur jejambat pada waktu malam di Jalan Sultan Azlan Shah, 22:00–05:00. Ikut papan tanda lencongan di lokasi.
 查看详情 →¦View details →¦Lihat butiran →
 槟城珍珠线 · 社区信息与反馈平台¦Penang Mutiara Line · Community Information & Feedback Platform¦Laluan Mutiara Pulau Pinang · Platform Maklumat dan Maklum Balas Komuniti
 每一段路况，¦Changes on the road¦Setiap perubahan jalan
 都与你的日常有关。¦affect your daily journey.¦mempengaruhi hari anda.
-查施工、看绕行、找商铺入口，也让社区声音得到回应。路线从光大延伸至峇央峇鲁，信息按所在地清晰呈现。¦Check works, diversions and shop access, and see how community concerns are answered. Find information by area from KOMTAR to Bayan Baru.¦Semak kerja pembinaan, lencongan dan akses kedai serta lihat maklum balas komuniti ditangani. Cari maklumat mengikut kawasan dari KOMTAR ke Bayan Baru.
 搜索站点或路名¦Search station or road¦Cari stesen atau jalan
-搜索站点或道路，例如 USM / Jalan Tengah¦Search a station or road, e.g. USM / Jalan Tengah¦Cari stesen atau jalan, cth. USM / Jalan Tengah
 搜索通告¦Search notices¦Cari notis
-查看今日封路¦View today's closures¦Lihat penutupan hari ini
-提交社区反馈¦Submit community feedback¦Hantar maklum balas komuniti
-槟城真实道路底图与六个可点击的珍珠线社区节点¦Real Penang road map with six clickable Mutiara community locations¦Peta jalan sebenar Pulau Pinang dengan enam lokasi komuniti Mutiara yang boleh diklik
-槟城 George Town 至 Bayan Baru 的真实道路底图¦Real road map from George Town to Bayan Baru, Penang¦Peta jalan sebenar dari George Town ke Bayan Baru, Pulau Pinang
 真实道路底图 · 社区位置参考¦Real roads · approximate community locations¦Jalan sebenar · lokasi komuniti anggaran
 选择地图上的社区节点¦Choose a community location on the map¦Pilih lokasi komuniti pada peta
-查看 Komtar 光大周边状态¦View status around KOMTAR¦Lihat status sekitar KOMTAR
-查看 Macallum 五条路周边状态¦View status around Macallum¦Lihat status sekitar Macallum
-查看 Bandar Sri Pinang 双溪槟榔周边状态¦View status around Bandar Sri Pinang¦Lihat status sekitar Bandar Sri Pinang
-查看 Jelutong 日落洞周边状态¦View status around Jelutong¦Lihat status sekitar Jelutong
-查看 Gelugor / USM 理大周边状态¦View status around Gelugor / USM¦Lihat status sekitar Gelugor / USM
-查看 Bayan Baru 峇央峇鲁周边状态¦View status around Bayan Baru¦Lihat status sekitar Bayan Baru
 平台数据概览¦Platform statistics¦Statistik platform
-当前活跃施工区¦Active work zones¦Zon kerja aktif
-今日临时改道路段¦Temporary diversions today¦Lencongan sementara hari ini
-受保障营业商铺¦Shops kept accessible¦Kedai dengan akses terjamin
-本月已解决社区反馈¦Community cases resolved this month¦Kes komuniti selesai bulan ini
-沿线站点动态¦Status along the line¦Status sepanjang laluan
-选择站点，查看周边施工及通行安排。¦Select a location to see nearby works and access arrangements.¦Pilih lokasi untuk melihat kerja berdekatan dan aturan akses.
 全部施工通告 ↗¦All construction notices ↗¦Semua notis pembinaan ↗
-站点选择¦Station selection¦Pilihan stesen
 你现在需要什么？¦What do you need now?¦Apa yang anda perlukan sekarang?
 施工与封路¦Construction and road closures¦Kerja dan penutupan jalan
-按地点、影响类型和时间筛选最新施工通告。¦Filter the latest construction notices by location, impact and time.¦Tapis notis pembinaan terkini mengikut lokasi, kesan dan masa.
 查看日程 →¦View schedule →¦Lihat jadual →
 步行与商铺¦Walking routes and shop access¦Laluan pejalan kaki dan kedai
-找到安全人行通道、营业店铺和临时停车点。¦Find safe walking routes, open shops and temporary parking.¦Cari laluan pejalan kaki selamat, kedai yang dibuka dan parkir sementara.
 查看指南 →¦View guide →¦Lihat panduan →
 报告社区问题¦Report a community issue¦Laporkan isu komuniti
 几分钟内提交问题，获得可追踪的工单编号。¦Submit an issue in minutes and get a trackable case ID.¦Hantar isu dalam beberapa minit dan dapatkan nombor kes untuk dijejaki.
 开始反馈 →¦Start a report →¦Mulakan laporan →
 追踪处理进度¦Track case progress¦Jejak perkembangan kes
-查看项目团队与市政、交警部门的处理记录。¦See updates from the project team, city council and traffic police.¦Lihat kemas kini daripada pasukan projek, majlis bandaraya dan polis trafik.
 查询工单 →¦Track a case →¦Jejak kes →
 © 2026 珍珠线社区连线 · 槟城轻快铁珍珠线¦© 2026 Mutiara Community Connect · Penang LRT Mutiara Line¦© 2026 Komuniti Laluan Mutiara · LRT Laluan Mutiara Pulau Pinang
-连接项目团队、政府部门与周边社区的官方沟通平台¦Official communication platform connecting the project team, government agencies and surrounding communities¦Platform komunikasi rasmi yang menghubungkan pasukan projek, agensi kerajaan dan komuniti setempat
 首页 | 槟城轻快铁珍珠线社区平台¦Home | Penang LRT Mutiara community platform¦Utama | Platform komuniti LRT Laluan Mutiara Pulau Pinang
 施工日程 | 槟城轻快铁珍珠线社区平台¦Construction Schedule | Penang LRT Mutiara community platform¦Jadual | Platform komuniti LRT Laluan Mutiara Pulau Pinang
 通行指南 | 槟城轻快铁珍珠线社区平台¦Access guide | Penang LRT Mutiara community platform¦Panduan akses | Platform komuniti LRT Laluan Mutiara Pulau Pinang
 提交反馈 | 槟城轻快铁珍珠线社区平台¦Feedback | Penang LRT Mutiara community platform¦Maklum balas | Platform komuniti LRT Laluan Mutiara Pulau Pinang
 进度追踪 | 槟城轻快铁珍珠线社区平台¦Tracker | Penang LRT Mutiara community platform¦Penjejakan | Platform komuniti LRT Laluan Mutiara Pulau Pinang
 施工日程与临时封路¦Construction schedule and road closures¦Jadual pembinaan dan penutupan jalan
-按站点、影响类型与时段实时查询施工通告与推荐绕行路线，出行请配合现场交通指引。¦Find construction notices and recommended diversions by station, impact and time. Follow on-site traffic directions when travelling.¦Cari notis pembinaan dan laluan lencongan yang disyorkan mengikut stesen, jenis kesan dan masa. Ikut arahan trafik di lokasi semasa perjalanan.
 站点 / 路段¦Station / road¦Stesen / jalan
 所有地点¦All locations¦Semua lokasi
 影响类型¦Impact type¦Jenis kesan
 全部类型¦All types¦Semua jenis
-全封闭 Road Closure¦Full road closure¦Penutupan jalan
-车道缩减 Lane Reduction¦Lane reduction¦Pengurangan lorong
-夜间施工 Night Works¦Overnight construction¦Kerja malam
 施工时段¦Construction period¦Tempoh kerja
 所有时段¦All periods¦Semua tempoh
-今日受影响¦Affected today¦Terjejas hari ini
 日间施工¦Daytime construction¦Kerja siang
 夜间施工¦Overnight construction¦Kerja malam
 即将开始¦Upcoming¦Akan bermula
 清除筛选¦Clear filters¦Kosongkan penapis
 6 条通告¦6 notices¦6 notis
-数据更新：2026 年 11 月 2 日 · 实时同步¦Updated: 2 November 2026 · Live sync¦Dikemas kini: 2 November 2026 · Penyegerakan masa nyata
 走得到，也找得到。¦Access that works for everyone.¦Akses yang memudahkan semua.
 施工期间的步行路线、无障碍通道和商铺入口信息，按实际使用场景整理。¦Walking routes, step-free access and shop entrances during construction, organised around everyday needs.¦Laluan pejalan kaki, akses tanpa halangan dan pintu masuk kedai semasa pembinaan, disusun mengikut keperluan harian.
-通行指南视图¦Access guide views¦Paparan panduan akses
 行人安全通道变更¦Pedestrian route changes¦Perubahan laluan pejalan kaki
 周边商铺营业与进店指南¦Local shops and how to reach them¦Panduan kedai yang dibuka dan akses masuk
 行人安全通道¦Safe pedestrian routes¦Laluan pejalan kaki selamat
 留意围挡入口和指引员，夜间请走有照明的标示路线。¦Look for barrier openings and marshals. At night, use signed, lit routes.¦Perhatikan bukaan penghadang dan petugas. Pada waktu malam, gunakan laluan bertanda yang berlampu.
-3 条通道信息¦3 route updates¦3 maklumat laluan
 商铺营业与进店¦Shop opening information and access¦Kedai yang dibuka dan akses masuk
-施工围挡周边正常营业商铺名录、替代停车区域及步行进店指引。¦Open shops near construction hoardings, alternative parking and walking directions to entrances.¦Senarai kedai yang dibuka berhampiran penghadang pembinaan, parkir alternatif dan panduan berjalan ke pintu masuk.
-4 家受保障商铺¦4 supported shops¦4 kedai yang mendapat sokongan
 告诉我们，哪里需要改善。¦Tell us what needs improving.¦Beritahu kami perkara yang perlu diperbaiki.
-提供地点与具体情况，系统将自动生成可追踪的社区反馈工单。紧急危险请直接联系现场人员或当地紧急服务。¦Provide the location and details. The system will create a trackable community feedback case. For immediate danger, contact on-site staff or local emergency services.¦Berikan lokasi dan butiran. Sistem akan menjana kes maklum balas komuniti yang boleh dijejaki. Jika terdapat bahaya segera, hubungi petugas di lokasi atau perkhidmatan kecemasan setempat.
+提供地点与具体情况，系统将自动生成可追踪的社区反馈工单。紧急危险请直接联系现场人员或当地紧急服务。¦Provide the location and details. The system will create a trackable community feedback case. For immediate danger, contact on-site staff or local emergency services.¦Berikan lokasi dan butiran. Sistem akan menjana kes maklum balas komuniti yang boleh dijejaki.
 关于你¦About you¦Tentang anda
 用于识别反馈来源及后续联络。¦So we can identify and follow up on your report.¦Untuk mengenal pasti laporan anda dan menghubungi anda semula.
 姓名¦Name¦Nama
@@ -120,7 +151,6 @@ name@domain.com 或 +60 号码¦name@domain.com or +60 number¦name@domain.com a
 本地商家¦Local business owner¦Pemilik perniagaan tempatan
 其他公众¦Other member of the public¦Orang awam lain
 问题位置与情况¦Location and issue¦Lokasi dan isu
-位置越准确，越容易安排对应部门处理。¦A precise location helps the right team respond.¦Lokasi yang tepat membantu pasukan yang betul bertindak.
 关联站点¦Related station¦Stesen berkaitan
 请选择站点¦Select a station¦Pilih stesen
 具体路段¦Road section¦Jalan khusus
@@ -141,33 +171,21 @@ name@domain.com 或 +60 号码¦name@domain.com or +60 number¦name@domain.com a
 请描述确切位置、发生时间、对通行或营业的影响……¦Describe the exact location, time and impact on access or business…¦Huraikan lokasi tepat, masa dan kesan terhadap akses atau perniagaan…
 现场照片（可选）¦Site photo (optional)¦Foto lokasi (pilihan)
 选择本地图片¦Choose an image¦Pilih imej
-JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG or WebP image up to 8 MB. The image will be resized automatically.¦JPG, PNG atau WebP; saiz muat naik dioptimumkan secara automatik, maksimum 8 MB
-提交后系统将立即生成工单编号，并同步分派至工程项目组与相关市政部门。¦After submission, the system will immediately issue a case ID and assign the case to the project team and relevant city agencies.¦Selepas dihantar, sistem akan segera menjana nombor kes dan menyalurkannya kepada pasukan projek serta agensi bandaraya yang berkaitan.
-提交反馈并生成工单 →¦Submit feedback and create a case →¦Hantar maklum balas dan jana kes →
+JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG or WebP image up to 8 MB. The image will be resized automatically.¦JPG, PNG atau WebP; maksimum 8 MB
 一次反馈，四步跟进¦One report, four steps¦Satu laporan, empat langkah
 社区提交¦Community submission¦Laporan komuniti
 即刻生成工单号¦Get a case ID immediately¦Nombor kes dijana serta-merta
-确认地点与现场情况¦Confirm location and site conditions¦Sahkan lokasi dan keadaan tapak
-跨部门协调¦Agency coordination¦Penyelarasan agensi
-市政厅与交警协同¦City council and traffic police coordinate¦Majlis bandaraya dan polis trafik menyelaras
-回复与整改¦Reply and remedy¦Jawapan dan pembetulan
-在追踪页查看结果¦See the outcome in the tracker¦Lihat keputusan dalam penjejak
 已有工单？查询进度 ↗¦Already have a case? Track it ↗¦Sudah ada kes? Jejakinya ↗
 反馈已记录¦Feedback recorded¦Maklum balas direkodkan
-请妥善保存您的工单编号，可随时在进度追踪页查询跨部门处理进展。¦Keep your case ID to check cross-agency progress on the tracker at any time.¦Simpan nombor kes anda untuk menyemak perkembangan antara agensi pada halaman penjejakan pada bila-bila masa.
 一键前往追踪此工单 →¦Track this case →¦Jejak kes ini →
 再提交一条反馈¦Submit another report¦Hantar laporan lain
 每一条反馈，都有回音。¦Every report gets a response.¦Setiap laporan mendapat maklum balas.
-查询工单处理进度，或切换协同视角查看项目团队与政府部门的处理流程。¦Check case progress or switch to the coordination view to see how the project team and government agencies respond.¦Semak perkembangan kes atau tukar ke paparan penyelarasan untuk melihat tindakan pasukan projek dan agensi kerajaan.
 工单视图¦Case views¦Paparan kes
 公众查询视图¦Case lookup¦Paparan awam
-项目与政府协同视图¦Project and government view¦Paparan projek dan kerajaan
 输入工单号查询¦Enter a case ID¦Masukkan nombor kes
 例如 LRT-2026-001¦e.g. LRT-2026-001¦cth. LRT-2026-001
 查询进度¦Check progress¦Semak perkembangan
-近期公开工单：¦Recent public cases:¦Kes awam terkini:
 社区反馈工单¦Community feedback cases¦Kes maklum balas komuniti
-跨部门协同管理工作台，供轻快铁项目组、槟岛市政厅（MBPP）及交警部门更新现场核实与整改状态。¦Cross-agency workspace for the LRT project team, Penang Island City Council (MBPP) and traffic police to update site checks and remedial work.¦Ruang kerja penyelarasan antara agensi untuk pasukan projek LRT, Majlis Bandaraya Pulau Pinang (MBPP) dan polis trafik mengemas kini pemeriksaan tapak serta kerja pembetulan.
 筛选状态¦Filter by status¦Tapis mengikut status
 全部状态¦All statuses¦Semua status
 已提交¦Submitted¦Dihantar
@@ -177,23 +195,15 @@ JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG o
 工单 / 地点¦Case / location¦Kes / lokasi
 类别与紧急程度¦Category and urgency¦Kategori dan tahap segera
 处理状态¦Status¦Status
-部门官方回复¦Official agency reply¦Jawapan rasmi agensi
 操作¦Action¦Tindakan`;
   const extraRows = `
 光大¦KOMTAR¦KOMTAR
 五条路¦Macallum¦Macallum
-双溪槟榔¦Bandar Sri Pinang¦Bandar Sri Pinang
+双溪槟榔¦Sungai Pinang¦Sungai Pinang
+斯里槟榔镇¦Bandar Sri Pinang¦Bandar Sri Pinang
 日落洞¦Jelutong¦Jelutong
 牛汝莪 / 理大¦Gelugor / USM¦Gelugor / USM
 峇央峇鲁¦Bayan Baru¦Bayan Baru
-工程项目团队¦Project team¦Pasukan projek
-政府监管部门¦Government agency¦Agensi kerajaan
-2027 年 03 月¦March 2027¦Mac 2027
-2027 年 05 月¦May 2027¦Mei 2027
-2027 年 07 月¦July 2027¦Julai 2027
-2027 年 08 月¦August 2027¦Ogos 2027
-2027 年 10 月¦October 2027¦Oktober 2027
-2027 年 12 月¦December 2027¦Disember 2027
 站区围挡与地下管线迁移¦Station hoarding and utility relocation¦Penghadang tapak stesen dan pemindahan utiliti
 车道缩减，巴士站维持通行¦Reduced lanes; bus stop remains accessible¦Lorong dikurangkan; hentian bas masih boleh diakses
 站点地基与临时围挡¦Station foundation and temporary hoarding¦Asas stesen dan penghadang sementara
@@ -210,8 +220,8 @@ JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG o
 理大段夜间高架桥吊装临时封路¦USM overnight closure for viaduct lifting¦Penutupan malam di USM untuk kerja mengangkat jejambat
 五条路人行横道迁移及路口施工¦Macallum crossing relocation and junction works¦Pemindahan lintasan Macallum dan kerja persimpangan
 日落洞路口桥墩施工与车道收窄¦Jelutong pier works and narrowed lanes¦Kerja tiang di Jelutong dan lorong disempitkan
-丁加路夜间管线迁移作业¦Jalan Tengah overnight utility relocation¦Pemindahan utiliti pada waktu malam di Jalan Tengah
-双溪槟榔站区路口短时全封闭¦Short full closure near Bandar Sri Pinang¦Penutupan penuh sementara berhampiran Bandar Sri Pinang
+登雅路夜间管线迁移作业¦Jalan Tengah overnight utility relocation¦Pemindahan utiliti pada waktu malam di Jalan Tengah
+斯里槟榔镇站区路口短时全封闭¦Short full closure near Bandar Sri Pinang¦Penutupan penuh sementara berhampiran Bandar Sri Pinang
 高优先级¦High priority¦Keutamaan tinggi
 低度影响¦Low impact¦Kesan rendah
 进行中¦In progress¦Sedang berjalan
@@ -225,7 +235,7 @@ JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG o
 靠近 Komtar 的西侧车道缩减，巴士站入口维持开放。¦West-side lanes near KOMTAR are reduced; the bus stop entrance stays open.¦Lorong sebelah barat berhampiran KOMTAR dikurangkan; pintu masuk hentian bas kekal dibuka.
 理大校门附近施工范围夜间暂时封闭，现场提供交通指引。¦The work area near the USM entrance closes overnight; marshals guide traffic on site.¦Kawasan kerja berhampiran pintu masuk USM ditutup pada waktu malam; petugas mengawal trafik di lokasi.
 原斑马线暂停使用，东侧约 80 米处设临时过街点。¦The original crossing is closed; a temporary crossing is about 80 m east.¦Lintasan asal ditutup; lintasan sementara terletak kira-kira 80 m ke timur.
-靠近 Bandar Sri Pinang 的道路由三车道调整为两车道。¦Roads near Bandar Sri Pinang change from three lanes to two.¦Jalan berhampiran Bandar Sri Pinang berubah daripada tiga lorong kepada dua.
+靠近 East Jelutong 的道路由三车道调整为两车道。¦Roads near East Jelutong change from three lanes to two.¦Jalan berhampiran East Jelutong berubah daripada tiga lorong kepada dua.
 夜间进行短时机械作业，行人通道保持开放。¦Short periods of machinery work occur at night; the pedestrian route stays open.¦Kerja jentera singkat dijalankan pada waktu malam; laluan pejalan kaki kekal dibuka.
 桥墩设备进场期间路口短时封闭，紧急车辆按现场安排通行。¦The junction closes briefly while pier equipment arrives; emergency vehicles follow on-site instructions.¦Persimpangan ditutup seketika ketika peralatan tiang tiba; kenderaan kecemasan mengikut arahan di lokasi.
 从 Jalan Penang 北向车流提前驶入 Jalan Burmah。¦If travelling north on Jalan Penang, turn onto Jalan Burmah before reaching the work zone.¦Trafik ke utara di Jalan Penang perlu membelok awal ke Jalan Burmah.
@@ -246,7 +256,7 @@ JPG、PNG 或 WebP；自动优化上传尺寸，最大 8 MB¦Choose a JPG, PNG o
 从 Jalan Jelutong 提前改走 Jalan Sungai Pinang。¦From Jalan Jelutong, take Jalan Sungai Pinang before reaching the closure.¦Keluar awal dari Jalan Jelutong ke Jalan Sungai Pinang.
 继续经 Jalan Perak 绕过封闭路口。¦Continue via Jalan Perak around the closed junction.¦Teruskan melalui Jalan Perak untuk mengelak persimpangan tertutup.
 从开放路口接回原路线。¦Rejoin your original route at the open junction.¦Masuk semula ke laluan asal di persimpangan yang dibuka.
-Gelugor / USM · 理大校门¦Gelugor / USM · campus gate¦Gelugor / USM · pintu kampus
+Jalan Universiti · USM · 理大校门¦Jalan Universiti · USM · campus gate¦Jalan Universiti · USM · pintu kampus
 Macallum · 五条路¦Macallum · Five Streets¦Macallum · Five Streets
 校门口天桥下方人行道临时改道¦Temporary walkway change below the campus footbridge¦Perubahan sementara laluan di bawah jejantas kampus
 Lebuh Macallum 人行横道向东迁移¦Lebuh Macallum crossing moves east¦Lintasan Lebuh Macallum dipindahkan ke timur
@@ -262,10 +272,6 @@ Lebuh Macallum 人行横道向东迁移¦Lebuh Macallum crossing moves east¦Lin
 餐饮 · Food & Beverage¦Food and drink¦Makanan dan minuman
 医疗 · Clinic¦Clinic¦Klinik
 便利店 · Convenience¦Convenience store¦Kedai serbaneka
-Pearl Corner Kopitiam¦Pearl Corner Kopitiam¦Pearl Corner Kopitiam
-Gelugor Care Clinic¦Gelugor Care Clinic¦Gelugor Care Clinic
-Bayan Baru Mini Mart¦Bayan Baru Mini Mart¦Bayan Baru Mini Mart
-Jelutong Noodle House¦Jelutong Noodle House¦Jelutong Noodle House
 Lebuh Noordin 临时停车区¦Lebuh Noordin temporary parking¦Parkir sementara Lebuh Noordin
 Jalan Universiti 公共停车位¦Jalan Universiti public parking¦Parkir awam Jalan Universiti
 Jalan Mahsuri 临时停车区¦Jalan Mahsuri temporary parking¦Parkir sementara Jalan Mahsuri
@@ -274,128 +280,47 @@ Jalan Perak 公共停车区¦Jalan Perak public parking¦Parkir awam Jalan Perak
 从 Jalan Universiti 北侧路口走临时坡道，沿有顶盖通道步行约 60 米。¦Take the temporary ramp at the north junction of Jalan Universiti, then follow the covered path for about 60 m.¦Gunakan tanjakan sementara di persimpangan utara Jalan Universiti, kemudian ikut laluan berbumbung kira-kira 60 m.
 从 Jalan Mahsuri 路口进入行人通道，经过第二个围挡缺口向右转。¦Enter the pedestrian path at Jalan Mahsuri, then turn right at the second opening in the hoarding.¦Masuk ke laluan pejalan kaki di Jalan Mahsuri, kemudian belok kanan pada bukaan penghadang kedua.
 从 Jalan Perak 交汇处沿店铺侧护栏步行约 100 米，入口保持开放。¦Walk about 100 m along the shop-side barrier from Jalan Perak; the entrance remains open.¦Berjalan kira-kira 100 m di sepanjang penghadang sebelah kedai dari Jalan Perak; pintu masuk kekal dibuka.
-Tan Wei Ming¦Tan Wei Ming¦Tan Wei Ming
-Nurul Aina¦Nurul Aina¦Nurul Aina
-Lim Kopitiam Owner¦Lim Kopitiam Owner¦Lim Kopitiam Owner
 五条路原人行横道关闭后，临时过街标志不够显眼。¦After the Macallum crossing closed, the temporary crossing signs were hard to spot.¦Selepas lintasan Macallum ditutup, papan tanda lintasan sementara sukar dilihat.
 理大路口夜间封路提示设置位置过近，驾驶者反应时间不足。¦Overnight closure signs near USM are too close to the junction for drivers to react.¦Papan tanda penutupan malam berhampiran USM terlalu dekat dengan persimpangan untuk pemandu bertindak.
 围挡遮挡便利店入口，希望增加由停车区至店面的标识。¦Hoarding blocks the convenience store entrance. Please add signs from the parking area.¦Penghadang menutup pintu masuk kedai serbaneka. Sila tambah papan tanda dari kawasan parkir.
-社区平台¦Community platform¦Platform komuniti
-社区提交反馈¦Community submits feedback¦Komuniti menghantar maklum balas
-轻快铁项目组现场核实¦LRT project team verifies on site¦Pasukan projek LRT mengesahkan di lokasi
-市政厅 / 交警部门协同调度¦City council / traffic police coordinate¦Majlis bandaraya / polis trafik menyelaras
-整改完成与官方回复¦Remedy completed and official reply¦Pembetulan selesai dan jawapan rasmi
-项目团队及相关部门¦Project team and relevant agencies¦Pasukan projek dan agensi berkaitan
 已收到居民关于临时过街点的反馈。¦Resident feedback on the temporary crossing has been received.¦Maklum balas penduduk tentang lintasan sementara telah diterima.
 已收到夜间封路标志问题。¦The issue with overnight closure signs has been received.¦Isu papan tanda penutupan malam telah diterima.
 已收到商铺入口指引问题。¦The shop entrance wayfinding issue has been received.¦Isu petunjuk pintu masuk kedai telah diterima.
-已收到社区反馈，等待项目团队核实。¦Community feedback received; awaiting project team verification.¦Maklum balas komuniti diterima; menunggu pengesahan pasukan projek.
 项目团队已实地核对路口提前提示距离。¦The project team has checked advance warning distance at the junction.¦Pasukan projek telah menyemak jarak amaran awal di persimpangan.
 项目团队已确认入口牌被围挡遮挡。¦The project team confirmed that hoarding obscured the entrance sign.¦Pasukan projek mengesahkan penghadang menutup papan tanda masuk.
-项目团队正在核对现场位置与影响。¦The project team is checking the location and impact.¦Pasukan projek sedang menyemak lokasi dan kesan.
 已转交交警与市政厅，协调提前增设反光提示牌。¦Referred to traffic police and city council to add reflective advance signs.¦Dirujuk kepada polis trafik dan majlis bandaraya untuk menambah papan tanda reflektif lebih awal.
 已与市政厅确认临时步行入口位置。¦The temporary pedestrian entrance location has been confirmed with the city council.¦Lokasi pintu masuk pejalan kaki sementara telah disahkan dengan majlis bandaraya.
-相关部门正在协调通行与现场措施。¦Agencies are coordinating access and on-site measures.¦Agensi sedang menyelaras akses dan langkah di lokasi.
 已重新设置入口牌和停车区步行指示，现场复查完成。¦Entrance and parking-to-shop signs were reset and the site rechecked.¦Papan tanda masuk dan arah berjalan dari parkir telah dipasang semula serta tapak diperiksa.
-整改已完成，处理结果已发布。¦The remedy is complete and the outcome has been published.¦Pembetulan selesai dan keputusan telah diterbitkan.
-尚未开始¦Not started¦Belum bermula
-等待上一阶段完成¦Waiting for the previous stage to finish¦Menunggu peringkat sebelumnya
-没有匹配的通告¦No matching notices¦Tiada notis yang sepadan
-试试清除筛选条件或搜索另一处站点、道路。¦Clear the filters or search for another station or road.¦Kosongkan penapis atau cari stesen atau jalan lain.
-施工影响区¦Work area¦Kawasan kerja
-起点¦Start¦Mula
-终点¦End¦Tamat
-正常营业中 · Open During Construction¦Open during construction¦Dibuka semasa pembinaan
-所在位置¦Location¦Lokasi
-替代停车¦Alternative parking¦Parkir alternatif
-步行进店¦Walking directions¦Arah berjalan kaki
-无障碍通道¦Step-free access¦Akses tanpa halangan
-夜间照明¦Night lighting¦Lampu malam
-安全引导员¦Safety marshal¦Petugas keselamatan
-地点¦Location¦Lokasi
-时段¦Period¦Tempoh
-影响¦Affected¦Terjejas
-当前施工阶段¦Current work phase¦Fasa kerja semasa
-道路通行状态¦Road access¦Akses jalan
-阶段预计完成¦Estimated phase completion¦Anggaran siap fasa
-反馈入口¦Report an issue¦Laporkan isu
-查看此区域通告 ↗¦View notices for this area ↗¦Lihat notis kawasan ini ↗
-反馈该区域问题 ↗¦Report an issue here ↗¦Laporkan isu di sini ↗
-请填写姓名。¦Enter your name.¦Masukkan nama anda.
-请填写邮箱或电话。¦Enter an email or phone number.¦Masukkan e-mel atau nombor telefon.
-请输入有效邮箱或至少 8 位数字的电话号码。¦Enter a valid email address or a phone number with at least 8 digits.¦Masukkan e-mel yang sah atau nombor telefon sekurang-kurangnya 8 digit.
-请选择身份。¦Select your role.¦Pilih peranan anda.
-请选择一项。¦Select an option.¦Pilih satu pilihan.
-请至少填写 15 个字。¦Enter at least 15 characters.¦Masukkan sekurang-kurangnya 15 aksara.
-请选择小于 8 MB 的 JPG、PNG 或 WebP 图片。¦Choose a JPG, PNG or WebP image under 8 MB.¦Pilih imej JPG, PNG atau WebP di bawah 8 MB.
-图片无法读取，请换一张图片。¦The image could not be read. Choose another image.¦Imej tidak dapat dibaca. Pilih imej lain.
-图片正在处理，请稍候再提交。¦The image is processing. Please wait before submitting.¦Imej sedang diproses. Sila tunggu sebelum menghantar.
-浏览器本地空间不足，请移除照片后重试。¦Browser storage is full. Remove the photo and try again.¦Storan pelayar penuh. Buang foto dan cuba lagi.
-移除¦Remove¦Buang
-工单号¦Case ID¦Nombor kes
-身份¦Role¦Peranan
-路段¦Road section¦Jalan
-提交时间¦Submission time¦Masa dihantar
-未找到该工单。请核对完整编号，或点击下方近期公开工单。¦Case not found. Check the full ID or select a recent public case below.¦Kes tidak ditemui. Semak nombor penuh atau pilih kes awam terkini di bawah.
-请输入工单号。¦Enter a case ID.¦Masukkan nombor kes.
-填写当前阶段官方回复¦Enter the official reply for this stage¦Masukkan jawapan rasmi untuk peringkat ini
-部门回复¦Agency reply¦Jawapan agensi
 保存更新¦Save update¦Simpan kemas kini
-当前筛选下没有工单。¦No cases match this filter.¦Tiada kes sepadan dengan penapis ini.
-保存失败：浏览器本地空间不足。¦Save failed: browser storage is full.¦Gagal menyimpan: storan pelayar penuh.`;
-  const moreRows = `
-所选现场照片缩略图¦Selected site photo thumbnail¦Imej kecil foto lokasi yang dipilih
-现场照片附件¦Attached site photo¦Foto lokasi yang dilampirkan
-社区反馈现场照片¦Community feedback site photo¦Foto lokasi maklum balas komuniti
-[附带现场照片]¦[Site photo attached]¦[Foto lokasi dilampirkan]
-已保存。切回公众视图可立即查看更新。¦ saved. Switch to the public view to see the update.¦ disimpan. Tukar ke paparan awam untuk melihat kemas kini.
-项目团队¦Project Team¦Pasukan projek
-槟城市政厅 / 交通警察¦MBPP / Traffic Police¦MBPP / Polis Trafik
-公众视图¦Case lookup¦Paparan awam
-项目与政府管理视图¦Project & Government Admin View¦Paparan pentadbir projek dan kerajaan
+当前筛选下没有工单。¦No cases match this filter.¦Tiada kes sepadan dengan penapis ini.`;
+  const extra2 = `
 沿线状态¦CORRIDOR STATUS¦STATUS LALUAN
 下一步行动¦YOUR NEXT STEP¦LANGKAH SETERUSNYA
 施工与交通¦CONSTRUCTION & TRAFFIC¦PEMBINAAN & TRAFIK
-替代路线¦ALTERNATIVE ROUTE¦LALUAN ALTERNATIF
 步行与商铺通行¦PEDESTRIAN & BUSINESS ACCESS¦AKSES PEJALAN KAKI & PERNIAGAAN
 社区反馈¦COMMUNITY FEEDBACK¦MAKLUM BALAS KOMUNITI
 后续流程¦WHAT HAPPENS NEXT¦LANGKAH SETERUSNYA
-反馈已收到¦FEEDBACK RECEIVED¦MAKLUM BALAS DITERIMA
 问题追踪¦ISSUE TRACKER¦PENJEJAK ISU
-站点状态¦STATION STATUS¦STATUS STESEN
-处理中...¦Processing...¦Sedang diproses...
-工单处理进度¦Case progress¦Perkembangan kes
-现场核实¦Site check¦Semakan tapak`;
-  const displayRows = `
 01 / 规划¦01 / PLAN¦01 / RANCANG
 02 / 通行¦02 / ACCESS¦02 / AKSES
 03 / 发声¦03 / SPEAK UP¦03 / SUARAKAN
 04 / 跟进¦04 / FOLLOW UP¦04 / SUSULAN
-槟城轻快铁珍珠线社区资讯与反馈平台¦Penang LRT Mutiara Line Community Information & Feedback Platform¦Platform Maklumat dan Maklum Balas Komuniti LRT Laluan Mutiara Pulau Pinang`;
-  const improvementRows = `
-夜间施工示例 · Jalan Sultan Azlan Shah，22:00–05:00。¦Sample overnight works · Jalan Sultan Azlan Shah, 22:00–05:00.¦Contoh kerja malam · Jalan Sultan Azlan Shah, 22:00–05:00.
-查看光大至峇央峇鲁沿线的施工、绕行和商铺通行信息，并提交社区反馈。¦Find construction updates, diversions and shop access information from KOMTAR to Bayan Baru, or submit community feedback.¦Lihat kerja, lencongan dan akses kedai dari KOMTAR ke Bayan Baru, atau hantar maklum balas.
+槟城轻快铁珍珠线社区资讯与反馈平台¦Penang LRT Mutiara Line Community Information & Feedback Platform¦Platform Maklumat dan Maklum Balas Komuniti LRT Laluan Mutiara Pulau Pinang
 查看施工影响¦Check construction impacts¦Lihat kesan kerja
 社区地点概览¦Community location overview¦Gambaran lokasi komuniti
-地点选择¦Location selection¦Pilihan lokasi
 按地点、影响类型和时间筛选模拟施工通告。¦Filter sample construction notices by location, impact and time.¦Tapis notis pembinaan simulasi mengikut lokasi, kesan dan masa.
 查看演示步行路线、商铺入口和停车信息。¦View sample walking routes, shop entrances and parking information.¦Lihat laluan pejalan kaki, pintu masuk kedai dan maklumat parkir contoh.
 查看反馈处理进度。¦Track your feedback and read progress updates.¦Jejak maklum balas anda dan baca kemas kini perkembangan.
-槟城道路底图与六个可点击的示例社区地点¦Penang road map with six clickable sample community locations¦Peta jalan Pulau Pinang dengan enam lokasi komuniti contoh yang boleh diklik
 选择地点，查看模拟施工及通行安排。参考时间：2026-11-02 23:00 MYT。¦Select a location to see sample construction and access updates. Reference time: 2026-11-02 23:00 MYT.¦Pilih lokasi untuk melihat kerja dan akses simulasi. Masa rujukan: 2026-11-02 23:00 MYT.
 查看商铺入口和停车示例。¦Browse sample shop entrances and parking options.¦Lihat contoh pintu masuk kedai dan pilihan parkir.
 其他地点¦Other location¦Lokasi lain
 现场照片附件¦Site photo attachment¦Lampiran foto lokasi
 社区反馈现场照片¦Community report site photo¦Foto lokasi laporan komuniti
-附带现场照片¦Site photo attached¦Foto lokasi dilampirkan
-交通通告¦Traffic notice¦Notis trafik
-交通提醒¦Traffic alert¦Makluman trafik
 示例工单¦Sample cases¦Contoh kes
 工单已保存¦Case saved¦Kes disimpan
 沿线地点¦Locations along the line¦Lokasi di sepanjang laluan
 模拟施工通告¦Sample construction notices¦Notis kerja simulasi
 模拟步行通道信息¦Sample pedestrian access updates¦Kemas kini akses pejalan kaki contoh
-演示反馈案例¦Sample feedback cases¦Kes maklum balas contoh
 按地点、日期和时间查看施工及路线示例。¦Browse sample construction notices and suggested routes by location, date and time.¦Lihat contoh kerja dan laluan mengikut lokasi, tarikh dan masa.
 所选日期受影响¦Impacts on the selected date¦Terjejas pada tarikh dipilih
 Road Closure¦Full road closure¦Penutupan jalan
@@ -408,7 +333,6 @@ Night Works¦Overnight construction¦Kerja malam
 参考时间：¦Reference time:¦Masa rujukan:
 显示全部模拟日期¦Showing all sample dates¦Memaparkan semua tarikh contoh
 仅显示所选日期的通告¦Notices for selected date only¦Notis untuk tarikh dipilih sahaja
-模拟替代路线¦Sample alternative route¦Laluan alternatif contoh
 区域¦Area¦Kawasan
 所有区域¦All areas¦Semua kawasan
 3 条演示通道信息¦3 sample access updates¦3 kemas kini akses contoh
@@ -421,7 +345,6 @@ Night Works¦Overnight construction¦Kerja malam
 请保存工单号以查询处理进度。¦Save this case ID to check progress.¦Simpan nombor kes ini untuk menyemak perkembangan.
 复制工单号¦Copy case ID¦Salin nombor kes
 已复制工单号¦Case ID copied¦Nombor kes disalin
-无法复制，请手动选择工单号¦Could not copy the case ID. Select and copy it manually.¦Tidak dapat menyalin; pilih nombor kes secara manual
 核对位置和情况¦Verify the location and report¦Sahkan lokasi dan laporan
 协调处理¦Coordinate the response¦Selaraskan maklum balas
 在追踪页查看结果¦View the outcome in the tracker¦Lihat hasil dalam penjejak
@@ -450,7 +373,6 @@ Night Works¦Overnight construction¦Kerja malam
 资料更新¦Last updated¦Kemas kini maklumat
 示例数据，更新时间未提供¦No update time available for this sample¦Data contoh; masa kemas kini tidak tersedia
 没有匹配的通告¦No matching notices¦Tiada notis sepadan
-请更换日期、地点或搜索词。¦Try another date, place or search term.¦Cuba tarikh, lokasi atau kata carian lain.
 所选日期没有通告，请调整日期或清除筛选。¦No notices on the selected date. Change the date or clear filters.¦Tiada notis pada tarikh dipilih. Tukar tarikh atau kosongkan penapis.
 请更换地点、时段或搜索词。¦Try another place, period or search term.¦Cuba lokasi, tempoh atau kata carian lain.
 已选择¦Selected¦Dipilih
@@ -482,11 +404,7 @@ Night Works¦Overnight construction¦Kerja malam
 机构协调部门¦Coordinating agency¦Agensi penyelaras
 此区域没有演示商铺信息。¦No sample business entry for this area.¦Tiada entri perniagaan contoh bagi kawasan ini.
 未记录¦Not recorded¦Tidak direkodkan
-请填写其他地点或道路。¦Enter the other location or road.¦Masukkan lokasi atau jalan lain.
-请填写准确位置或地标。¦Enter an exact location or landmark.¦Masukkan lokasi tepat atau mercu tanda.
-请选择事件日期与时间。¦Select the incident date and time.¦Pilih tarikh dan masa kejadian.
 反馈已提交。¦Feedback submitted.¦Maklum balas dihantar.
-所选现场照片缩略图¦Preview of selected site photo¦Pratonton foto lokasi yang dipilih
 移除¦Remove¦Buang
 工单号¦Case ID¦Nombor kes
 路段¦Road section¦Jalan
@@ -505,8 +423,20 @@ Night Works¦Overnight construction¦Kerja malam
 已完成案例不可更改。¦Completed cases cannot be changed.¦Kes yang selesai tidak boleh diubah.
 只能前进一个阶段。¦You can advance only one stage.¦Anda hanya boleh mara satu peringkat.
 请填写至少 10 个字符的具体更新。¦Enter a specific update of at least 10 characters.¦Masukkan kemas kini khusus sekurang-kurangnya 10 aksara.
-已保存，可在公众视图查看更新。¦saved; view the update in the public view.¦disimpan; lihat kemas kini dalam paparan awam.`;
-  const accountRows = `登录¦Sign in¦Log masuk
+登录¦Sign in¦Log masuk
+正在连接账号服务…¦Connecting to the account service…¦Menyambung ke perkhidmatan akaun…
+正在登录…¦Signing in…¦Sedang log masuk…
+正在创建账号…¦Creating account…¦Sedang mencipta akaun…
+请通过本地服务打开¦Open the local site¦Buka laman tempatan
+直接打开 HTML 文件无法登录、注册或保存数据。¦Opening an HTML file directly cannot connect to sign-in, registration or saved data.¦Fail HTML yang dibuka terus tidak dapat mengakses akaun atau menyimpan data.
+若服务尚未启动，请在项目文件夹双击 START.command（Mac）或 START.cmd（Windows），保持终端开启。¦If the server is not running, open START.command on Mac or START.cmd on Windows in the project folder and leave the terminal open.¦Jika pelayan belum berjalan, buka START.command pada Mac atau START.cmd pada Windows dalam folder projek dan biarkan terminal terbuka.
+打开本地注册页¦Open local registration¦Buka pendaftaran tempatan
+打开本地登录页¦Open local sign-in¦Buka log masuk tempatan
+打开本地网站¦Open local website¦Buka laman tempatan sekarang
+暂时无法连接账号服务，请确认服务正在运行后重试。¦Cannot connect to the account service. Check that the server is running and try again.¦Tidak dapat menyambung ke perkhidmatan akaun. Semak pelayan dan cuba lagi.
+重新连接¦Reconnect¦Sambung semula
+请输入有效邮箱和 8 至 128 个字符的密码。¦Enter a valid email address and an 8–128 character password.¦Masukkan e-mel yang sah dan kata laluan sepanjang 8 hingga 128 aksara.
+此邮箱域名仅供工作人员使用，请换一个邮箱注册。¦This domain is reserved for staff.¦Domain ini dikhaskan untuk kakitangan.
 退出登录¦Sign out¦Log keluar
 账号 | Mutiara Community Connect¦Account | Mutiara Community Connect¦Akaun | Mutiara Community Connect
 市民注册¦Citizen registration¦Pendaftaran penduduk
@@ -519,14 +449,13 @@ Night Works¦Overnight construction¦Kerja malam
 使用市民账号或工作人员账号登录。¦Sign in with a citizen or staff account.¦Log masuk dengan akaun penduduk atau petugas.
 此邮箱已注册。¦An account already uses this email.¦E-mel ini sudah didaftarkan.
 邮箱或密码不正确。¦Email or password is incorrect.¦E-mel atau kata laluan salah.
-无法访问账号。请通过 localhost 打开网站，并允许浏览器存储。¦Account access failed. Open the site on localhost and allow browser storage.¦Akses akaun gagal. Buka laman melalui localhost dan benarkan storan pelayar.
 审核工作台¦Review workspace¦Ruang kerja semakan
 展开工单可查看详情并更新处理进度。¦Open a case to review its details and record a progress update.¦Buka kes untuk menyemak butiran dan merekod kemas kini perkembangan.
 进度更新¦Progress update¦Kemas kini perkembangan
 工单详情¦Case details¦Butiran kes
 反馈人¦Reporter¦Pelapor
-联系方式¦Contact¦Maklumat hubungan`;
-  const workflowRows = `本站通行信息¦Access at this station¦Akses di stesen ini
+联系方式¦Contact¦Maklumat hubungan
+本站通行信息¦Access at this station¦Akses di stesen ini
 道路施工¦Road construction¦Kerja jalan
 步行通道¦Pedestrian access¦Akses pejalan kaki
 商铺通行¦Shop access¦Akses kedai
@@ -545,8 +474,8 @@ Night Works¦Overnight construction¦Kerja malam
 交通协调组¦Traffic coordination¦Penyelarasan trafik
 现场管理组¦Site management¦Pengurusan tapak
 分派记录¦Assignment history¦Sejarah penugasan
-工单更改已保存。¦Case changes saved.¦Perubahan kes disimpan.`;
-  const partB = `本地商家信息¦Local businesses¦Perniagaan tempatan
+工单更改已保存。¦Case changes saved.¦Perubahan kes disimpan.
+本地商家信息¦Local businesses¦Perniagaan tempatan
 搜索站点或道路¦Search by station or road¦Cari stesen atau jalan
 鸣谢¦Credits¦Penghargaan
 概览¦Overview¦Utama
@@ -571,122 +500,171 @@ Night Works¦Overnight construction¦Kerja malam
 课堂演示。请使用虚构信息和单独设置的密码。¦Classroom demo. Use fictional details and a unique password.¦Demo kelas. Gunakan butiran rekaan dan kata laluan unik.
 课堂演示。仅使用虚构信息，请勿上传私人照片。¦Classroom demo. Use fictional details only. Do not upload personal images.¦Demo kelas. Gunakan butiran rekaan sahaja. Jangan muat naik foto peribadi.
 会话已过期，请重新登录。¦Session expired. Please sign in again.¦Sesi tamat. Sila log masuk semula.
-请重新加载后再试。¦Reload the page and try again.¦Muat semula halaman dan cuba lagi.`;
+请重新加载后再试。¦Reload the page and try again.¦Muat semula halaman dan cuba lagi.
+智能通勤评估¦SMART COMMUTE CHECK¦SEMAKAN PERJALANAN PINTAR
+一键评估沿途施工影响¦Check construction impacts along your trip¦Semak kesan pembinaan sepanjang perjalanan anda
+选择出发站点、目的站点与出行时段，实时查看沿途封路、步行绕行和商铺通行提示。¦Pick your starting point, destination and travel time to preview road closures, walking detours and shop access along the corridor.¦Pilih stesen mula, destinasi dan waktu perjalanan untuk melihat penutupan jalan, lencongan pejalan kaki dan akses kedai.
+出发站点¦From station¦Dari stesen
+目的站点¦To station¦Ke stesen
+出行时段（MYT）¦Travel window (MYT)¦Waktu perjalanan (MYT)
+夜间 · 23:00 MYT¦Overnight · 23:00 MYT¦Waktu malam · 23:00 MYT
+早高峰 · 09:30 MYT¦Morning peak · 09:30 MYT¦Waktu puncak pagi · 09:30 MYT
+晚高峰 · 17:30 MYT¦Evening peak · 17:30 MYT¦Waktu puncak petang · 17:30 MYT
+全部计划通告¦All scheduled notices¦Semua notis berjadual
+评估行程¦Assess trip¦Nilai perjalanan
+沿途存在高优先级封路或夜间吊装，建议提前绕行。¦High-priority road closures or night works along your route. Plan an early detour.¦Terdapat penutupan jalan atau kerja malam berkeutamaan tinggi di laluan anda. Rancang lencongan awal.
+沿途存在局部车道缩减，请预留额外通行时间。¦Lane reductions detected along your route. Allow extra travel time.¦Pengurangan lorong dikesan di laluan anda. Sediakan masa perjalanan tambahan.
+所选时段沿途无活跃封路通告，道路保持畅通。¦No active closures detected along this segment for the selected window.¦Tiada penutupan aktif dikesan bagi segmen dan waktu yang dipilih.
+沿线站点¦stops¦stesen
+通行顺畅¦Clear corridor¦Laluan lancar
+所选时段暂无活跃施工限制。可切换“全部计划通告”查看未来排期，或查看步行与商铺指南。¦No active restrictions for this time window. Switch to "All scheduled notices" or inspect walking and shop access guides.¦Tiada sekatan aktif buat masa ini. Tukar kepada semua notis berjadual atau semak panduan akses.
+切换深色模式¦Switch to dark theme¦Tukar ke mod gelap
+切换浅色模式¦Switch to light theme¦Tukar ke mod cerah
+工单处理实时分析¦Live Case Resolution Analytics¦Analitik Penyelesaian Kes Masa Nyata
+按问题类别分布¦Breakdown by issue category¦Pecahan mengikut kategori isu
+正在跟进¦In active review¦Dalam semakan aktif`;
+
   const dictionary = new Map();
-  const reverse = {en:new Map(),ms:new Map()};
-  for (const row of (rows+'\n'+extraRows+'\n'+moreRows+'\n'+displayRows+'\n'+improvementRows+'\n'+accountRows+'\n'+workflowRows+'\n'+partB).split('\n')) {
+  const reverse = {en:new Map(), ms:new Map()};
+  for (const row of (rows + '\n' + extraRows + '\n' + extra2).split('\n')) {
     const parts = row.split('¦');
     if (parts.length === 3) {
-      dictionary.set(parts[0], {en:parts[1],ms:parts[2]});
-      if (!reverse.en.has(parts[1])) reverse.en.set(parts[1],parts[0]);
-      if (!reverse.ms.has(parts[2])) reverse.ms.set(parts[2],parts[0]);
+      dictionary.set(parts[0], {en:parts[1], ms:parts[2]});
+      if (!reverse.en.has(parts[1])) reverse.en.set(parts[1], parts[0]);
+      if (!reverse.ms.has(parts[2])) reverse.ms.set(parts[2], parts[0]);
     }
   }
   let current = 'en';
   const originalTitle = document.title;
-  const fromUrl=typeof location==='undefined'?null:new URLSearchParams(location.search).get('lang');
-  if (['zh','en','ms'].includes(fromUrl)) {
-    current=fromUrl;
+  const fromUrl = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('lang');
+  const languages = ['zh','en','ms'];
+  if (languages.includes(fromUrl)) {
+    current = fromUrl;
+    try { localStorage.setItem('mutiara-lang', current); } catch {}
+  } else {
+    try {
+      const saved = localStorage.getItem('mutiara-lang');
+      if (languages.includes(saved)) current = saved;
+    } catch {}
   }
   const originalText = new WeakMap();
   const originalAttr = new WeakMap();
   const callbacks = new Set();
   const attrNames = ['placeholder','aria-label','alt','title'];
-  const localTag = {zh:'zh-CN',en:'en',ms:'ms'};
+  const localTag = {zh:'zh-CN', en:'en', ms:'ms'};
   function withLanguage(href) {
-    if (!/^(index|schedule|access|feedback|tracker|login)\.html(?:[?#]|$)/.test(href)) return href;
-    const [beforeHash,hash='']=href.split('#',2);
-    const [file,query='']=beforeHash.split('?',2);
-    const params=new URLSearchParams(query);
-    params.set('lang',current);
-    return file+'?'+params.toString()+(hash?'#'+hash:'');
+    if (!/^(index|portal|schedule|access|feedback|tracker|login|events|manage)\.html(?:[?#]|$)/.test(href)) return href;
+    const [beforeHash, hash = ''] = href.split('#', 2);
+    const [file, query = ''] = beforeHash.split('?', 2);
+    const params = new URLSearchParams(query);
+    params.set('lang', current);
+    return file + '?' + params.toString() + (hash ? '#' + hash : '');
   }
   function translate(value) {
     if (typeof value !== 'string') return value;
-    const source=dictionary.has(value)?value:reverse.en.get(value)||reverse.ms.get(value);
-    if (source) return current==='zh'?source:dictionary.get(source)[current];
-    if (current==='zh') return value;
-    let result=value;
+    const source = dictionary.has(value) ? value : reverse.en.get(value) || reverse.ms.get(value);
+    if (source) return current === 'zh' ? source : dictionary.get(source)[current];
+    if (current === 'zh') return value;
+    let result = value;
     const substitutions = [
       ['（光大）',''],['（五条路）',''],['（双溪槟榔）',''],['（日落洞）',''],['（牛汝莪 / 理大）',''],['（峇央峇鲁）',''],
-      [' 条通告',current==='en'?' notices':' notis'],
-      [' · 搜索“',current==='en'?' · search “':' · carian “'],
-      [' 至 ',current==='en'?' to ':' hingga '],
-      [' 周边施工与通行信息',current==='en'?' area works and access':' kerja dan akses kawasan'],
-      [' 周边',current==='en'?' area':' kawasan'],
-      ['STATION STATUS',current==='en'?'STATION STATUS':'STATUS STESEN'],
-      [' 处理状态',current==='en'?' processing status':' status pemprosesan'],
-      [' 部门回复',current==='en'?' agency reply':' jawapan agensi'],
-      [' 已保存。切回公众视图可立即查看更新。',current==='en'?' saved. Switch to the public view to see the update.':' disimpan. Tukar ke paparan awam untuk melihat kemas kini.']
+      [' 条通告', current === 'en' ? ' notices' : ' notis'],
+      [' 至 ', current === 'en' ? ' to ' : ' hingga ']
     ];
-    for (const [from,to] of substitutions) result=result.split(from).join(to);
+    for (const [from, to] of substitutions) result = result.split(from).join(to);
     return result;
   }
-  function localizeTree(root=document) {
-    document.documentElement.lang=localTag[current];
-    document.title=translate(originalTitle);
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  function localizeTree(root = document) {
+    document.documentElement.lang = localTag[current];
+    document.title = translate(originalTitle);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
-    while ((node=walker.nextNode())) {
-      if (node.parentElement?.closest('script,style,textarea')) continue;
-      if (!originalText.has(node)) originalText.set(node,node.nodeValue);
-      const source=originalText.get(node),trimmed=source.trim();
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest('script,style,textarea,[translate=no]')) continue;
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const source = originalText.get(node), trimmed = source.trim();
       if (!trimmed) continue;
-      const localized=translate(trimmed.replace(/\s+/g,' '));
-      node.nodeValue=source.replace(trimmed,localized);
+      const localized = translate(trimmed.replace(/\s+/g, ' '));
+      node.nodeValue = source.replace(trimmed, localized);
     }
-    const elements=root.querySelectorAll ? [root,...root.querySelectorAll('*')] : [];
+    const elements = root.querySelectorAll ? [root, ...root.querySelectorAll('*')] : [];
     for (const element of elements) {
       if (!element.getAttribute) continue;
-      let originals=originalAttr.get(element);
-      if (!originals){originals={};for(const attr of attrNames)if(element.hasAttribute(attr))originals[attr]=element.getAttribute(attr);originalAttr.set(element,originals);}
-      for (const [attr,source] of Object.entries(originals)) {
-        if (attr==='aria-label' && element.classList?.contains('menu-toggle')) {
-          element.setAttribute(attr,translate(element.getAttribute('aria-expanded')==='true'?'关闭导航':'打开导航'));
-        } else element.setAttribute(attr,translate(source));
+      let originals = originalAttr.get(element);
+      if (!originals) {
+        originals = {};
+        for (const attr of attrNames) if (element.hasAttribute(attr)) originals[attr] = element.getAttribute(attr);
+        originalAttr.set(element, originals);
       }
-      if (element.tagName==='A') {
-        const href=element.getAttribute('href');
-        if (href) element.setAttribute('href',withLanguage(href));
+      for (const [attr, source] of Object.entries(originals)) {
+        // The theme button generates its own translated action for the active theme.
+        if (element.classList?.contains('theme-toggle')) continue;
+        if (attr === 'aria-label' && element.classList?.contains('menu-toggle')) {
+          element.setAttribute(attr, translate(element.getAttribute('aria-expanded') === 'true' ? '关闭导航' : '打开导航'));
+        } else element.setAttribute(attr, translate(source));
+      }
+      if (element.tagName === 'A') {
+        const href = element.getAttribute('href');
+        if (href) element.setAttribute('href', withLanguage(href));
       }
     }
-    document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===current)));
-    document.querySelectorAll('.language-switch').forEach(group=>{
-      group.dataset.active=current;
-      const label=group.querySelector('.language-current');
-      const code=({zh:'ZH',en:'EN',ms:'BM'})[current];
-      if (label.textContent!==code) label.textContent=code;
+    document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === current)));
+    document.querySelectorAll('.language-switch').forEach(group => {
+      group.dataset.active = current;
+      const label = group.querySelector('.language-current');
+      const code = ({zh:'ZH', en:'EN', ms:'BM'})[current];
+      if (label.textContent !== code) label.textContent = code;
     });
   }
   function setLanguage(next) {
-    if (!['zh','en','ms'].includes(next) || current===next) return;
-    current=next;
-    const url=new URL(location.href);url.searchParams.set('lang',current);history.replaceState(null,'',url);
-    for(const callback of callbacks) callback();
+    if (!languages.includes(next)) return;
+    try { localStorage.setItem('mutiara-lang', next); } catch {}
+    if (current === next) return;
+    current = next;
+    const url = new URL(location.href); url.searchParams.set('lang', current); history.replaceState(null, '', url);
+    for (const callback of callbacks) callback();
     localizeTree();
   }
   function observe() {
-    document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{
-      const group=button.closest('.language-switch');
+    document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
+      const group = button.closest('.language-switch');
       setLanguage(button.dataset.lang);
-      group.open=false;
+      group.open = false;
       group.querySelector('summary').focus();
     }));
-    document.addEventListener('click',event=>document.querySelectorAll('.language-switch[open]').forEach(group=>{
-      if (!group.contains(event.target)) group.open=false;
+    document.addEventListener('click', event => document.querySelectorAll('.language-switch[open]').forEach(group => {
+      if (!group.contains(event.target)) group.open = false;
     }));
-    document.addEventListener('keydown',event=>{
-      if (event.key==='Escape') document.querySelectorAll('.language-switch[open]').forEach(group=>{
-        group.open=false;
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') document.querySelectorAll('.language-switch[open]').forEach(group => {
+        group.open = false;
         group.querySelector('summary').focus();
       });
     });
     localizeTree();
-    const observer=new MutationObserver(records=>{
-      for (const record of records) if(record.type==='childList' && record.addedNodes.length) localizeTree(record.target);
+    const observer = new MutationObserver(records => {
+      for (const record of records) if (record.type === 'childList' && record.addedNodes.length) localizeTree(record.target);
     });
-    observer.observe(document.body,{subtree:true,childList:true});
+    observer.observe(document.body, {subtree:true, childList:true});
   }
-  window.MutiaraI18n={translate,withLanguage,toSource:value=>reverse[current]?.get(value)||value,getLanguage:()=>current,locale:()=>({zh:'zh-CN',en:'en-GB',ms:'ms-MY'}[current]),onChange:callback=>callbacks.add(callback),apply:localizeTree};
-  document.addEventListener('DOMContentLoaded',observe);
+  window.MutiaraI18n = {
+    translate, withLanguage,
+    registerStations(stations) {
+      for (const s of stations) {
+        const base = s.code + ' · ' + s.name;
+        const en = base + (s.provisional ? ' (Provisional)' : '');
+        const ms = base + (s.provisional ? ' (Simpanan)' : '');
+        const zh = base + ' · ' + s.zh + (s.provisional ? '（预留站）' : '');
+        dictionary.set(zh,{en,ms});
+        reverse.en.set(en,zh);
+        reverse.ms.set(ms,zh);
+      }
+    },
+    toSource: value => reverse[current]?.get(value) || value,
+    getLanguage: () => current,
+    locale: () => ({zh:'zh-CN', en:'en-GB', ms:'ms-MY'}[current]),
+    onChange: callback => callbacks.add(callback),
+    apply: localizeTree
+  };
+  document.addEventListener('DOMContentLoaded', observe);
 })();

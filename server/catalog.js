@@ -1,8 +1,10 @@
-// The station and road reference data are supplied by the migration only.
+// Existing databases retain their original rowids, so use line codes for display order.
 export async function getCatalog(db) {
   const data = {stations: [], roads: [], notices: [], pedestrian: [], businesses: []};
   const {results} = await db.prepare('SELECT kind, id, data FROM catalog ORDER BY rowid').all();
   for (const row of results) data[row.kind].push({...JSON.parse(row.data), id: row.id});
+  data.stations.sort((a,b) => a.code.localeCompare(b.code));
+  data.roads.sort((a,b) => a.name.localeCompare(b.name));
   return data;
 }
 

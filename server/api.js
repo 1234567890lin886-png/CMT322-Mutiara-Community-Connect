@@ -1,7 +1,9 @@
 import {authenticate, bootstrap, identify, staffAccounts, throttle, verifyWrite} from './auth.js';
-import {fixtures} from './seed.js';
+import {fixtures,ensureNetwork} from './seed.js';
+import {eventFixtures,briefingExamples} from './event-fixtures.js';
 import {getCatalog, catalog} from './catalog.js';
 import {tickets} from './tickets.js';
+import {events} from './events.js';
 
 const json=(data,status=200)=>Response.json(data,{status});
 class ApiError extends Error {
@@ -12,10 +14,14 @@ function fail(status,message){throw new ApiError(status,message);}
 // Schema migrations run at deployment. Fixtures run once, never on an ordinary restart.
 export async function prepare(env) {
   const db=env.DB;
+  await ensureNetwork(db);
   const done=await db.prepare("SELECT name FROM setup WHERE name='base-v1'").first();
   if(!done) {
-    await db.batch([...fixtures(db),
+    await db.batch([...fixtures(db),...eventFixtures(db),
       db.prepare("INSERT OR IGNORE INTO setup(name) VALUES('base-v1')")]);
+  }
+  if(!await db.prepare("SELECT 1 FROM setup WHERE name='briefing-examples-v1'").first()){
+    await db.batch([...briefingExamples(db),db.prepare("INSERT OR IGNORE INTO setup VALUES('briefing-examples-v1')")]);
   }
   await staffAccounts(db,env);
 }
@@ -45,10 +51,14 @@ async function route(request,env,ip) {
   const db=env.DB;
   const ctx={db,env,path,method,request,json,fail,ip,secure:protocol==='https:'};
   if(path==='/api/health' && method==='GET') {
-    await db.prepare('SELECT name FROM setup LIMIT 1').first();
+    // Compile a read across the required schema without scanning attendee records.
+    await db.prepare(`SELECT s.name,e.station,e.details,r.profile,f.rating,m.kind,t.status
+      FROM setup s, events e, event_registrations r, event_feedback f, event_messages m, event_tasks t
+      WHERE 0`).first();
     return json({ok:true});
   }
   if(path==='/api/bootstrap' && method==='GET') await prepare(env);
+  else if(path==='/api/catalog' && method==='GET') await ensureNetwork(db);
   await identify(ctx);
   if(method!=='GET') {
     verifyWrite(ctx);
@@ -62,6 +72,7 @@ async function route(request,env,ip) {
   if(['/api/login','/api/register','/api/logout'].includes(path)) return authenticate(ctx);
   if(/^\/api\/tickets(?:\/|$)/.test(path)) return tickets(ctx);
   if(/^\/api\/catalog(?:\/|$)/.test(path)) return catalog(ctx);
+  if(/^\/api\/events(?:\/|$)/.test(path)) return events(ctx);
   fail(404,'Unknown route.');
 }
 export function protect(res,secure=true) {

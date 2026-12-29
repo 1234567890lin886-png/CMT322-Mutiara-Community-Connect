@@ -163,3 +163,15 @@ test('walking routes and businesses round-trip independently through the access 
   }
   assert.deepEqual(await reader('GET', 'catalog'), before);
 });
+
+test('administrator can publish an update for every planned and provisional site',async t=>{
+  const {env}=environment(t);
+  const admin=await session(env,'admin'), viewer=await session(env);
+  const before=await viewer('GET','catalog');
+  for(const s of before.stations) {
+    await admin('POST','catalog/notices',{...notice,station:s.id,road:s.road,title:s.code+' check'},201);
+  }
+  const after=await viewer('GET','bootstrap');
+  assert.equal(after.notices.length,before.notices.length+22);
+  for(const s of after.stations) assert.ok(after.notices.some(n=>n.station===s.id&&n.title===s.code+' check'));
+});

@@ -45,8 +45,10 @@ function setCookie(ctx,key,value,lifetime) {
 }
 export async function identify(ctx) {
   const {db,request}=ctx;
-  ctx.sidName = ctx.secure ? '__Host-mcc' : 'mcc';
-  ctx.guestName = ctx.secure ? '__Host-guest' : 'guest';
+  // Browsers share cookies across loopback ports. Keep Review and Enhanced independent.
+  const suffix = ctx.secure ? '' : '-enhanced-' + new URL(request.url).port;
+  ctx.sidName = ctx.secure ? '__Host-mcc' : 'mcc' + suffix;
+  ctx.guestName = ctx.secure ? '__Host-guest' : 'guest' + suffix;
   const sid=cookie(request,ctx.sidName);
   ctx.user=null;
   if(/^[a-f0-9]{64}$/.test(sid)) {
@@ -59,7 +61,9 @@ export async function identify(ctx) {
       ctx.user={id:row.id,email:row.email,role:row.role};
       ctx.csrf=row.csrf;
       ctx.remaining=Math.min(IDLE,row.created+MAX_LIFE-stamp);
-      await db.prepare('UPDATE sessions SET last_seen=? WHERE token_hash=?').bind(stamp,ctx.sid).run();
+      // Background refresh must never count as interaction.
+      const watching = ctx.method==='GET' && ctx.path==='/api/events' && new URL(request.url).searchParams.has('watch');
+      if (!watching) await db.prepare('UPDATE sessions SET last_seen=? WHERE token_hash=?').bind(stamp,ctx.sid).run();
     } else {
       await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(ctx.sid).run();
     }

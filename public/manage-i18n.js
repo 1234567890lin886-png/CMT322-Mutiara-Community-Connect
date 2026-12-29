@@ -1,0 +1,51 @@
+(() => {
+  const labels = {
+    admin: ['Administration', '管理后台', 'Pentadbiran'],
+    title: ['Community updates', '社区信息管理', 'Maklumat komuniti'],
+    loading: ['Checking access…', '正在验证权限…', 'Menyemak akses…'],
+    denied: ['Sign in as an administrator to manage updates.', '请使用管理员账号登录后管理信息。', 'Log masuk sebagai pentadbir untuk mengurus maklumat.'],
+    intro: ['Changes appear on the public site as soon as you save.', '保存后，更新将立即发布到公众页面。', 'Perubahan terus dipaparkan di laman awam selepas disimpan.'],
+    notices: ['Construction notices', '施工通告', 'Notis pembinaan'],
+    pedestrian: ['Walking routes', '行人路线', 'Laluan pejalan kaki'],
+    businesses: ['Local businesses', '本地商家', 'Perniagaan tempatan'],
+    search: ['Search', '搜索', 'Cari'],
+    station: ['Station', '站点', 'Stesen'],
+    addNotices: ['New notice', '新增通告', 'Notis baharu'],
+    addPedestrian: ['New walking route', '新增行人路线', 'Laluan baharu'],
+    addBusinesses: ['New business', '新增商家', 'Perniagaan baharu'],
+    public: ['View public page', '查看公众页面', 'Lihat laman awam'],
+    empty: ['No matching records.', '未找到符合条件的记录。', 'Tiada rekod yang sepadan.'],
+    copy: ['Duplicate', '复制新增', 'Salin'],
+    edit: ['Edit', '编辑', 'Sunting'],
+    delete: ['Delete', '删除', 'Padam'],
+    cancel: ['Cancel', '取消', 'Batal'],
+    publish: ['Publish', '发布', 'Terbitkan'],
+    update: ['Save changes', '保存修改', 'Simpan perubahan'],
+    confirm: ['Permanently remove this record from the public site?', '确定要永久删除此条公开记录吗？', 'Padam rekod ini secara kekal daripada laman awam?'],
+    saved: ['Published', '已发布', 'Diterbitkan'],
+    deleted: ['Deleted', '已删除', 'Dipadam'],
+    working: ['Saving…', '正在保存…', 'Menyimpan…'],
+    times: ['Enter the first start and final end in Malaysia time. The hours repeat daily.', '请填写马来西亚时间的首次开始及最后结束时间。期间每天重复相同时段。', 'Masukkan masa mula pertama dan tamat terakhir mengikut waktu Malaysia. Waktu berulang setiap hari.'],
+    chronology: ['End must be later than start.', '结束时间须晚于开始时间。', 'Masa tamat mesti selepas masa mula.'],
+    optional: ['Optional', '选填', 'Pilihan'],
+    titleField: ['Title', '标题', 'Tajuk'],
+    type: ['Impact type', '影响类型', 'Jenis kesan'],
+    level: ['Priority', '优先级', 'Keutamaan'],
+    start: ['First start (MYT)', '首次开始时间（MYT）', 'Mula pertama (MYT)'],
+    end: ['Final end (MYT)', '最后结束时间（MYT）', 'Tamat terakhir (MYT)'],
+    period: ['Time period', '时段', 'Tempoh masa'],
+    people: ['People affected', '受影响人群', 'Golongan terjejas'],
+    detail: ['Notice details', '通告详情', 'Butiran notis'],
+    route: ['Diversion steps (one per line, up to 10)', '改道步骤（每行一步，最多 10 步）', 'Langkah lencongan (satu setiap baris, maksimum 10)'],
+    description: ['Route description', '路线说明', 'Penerangan laluan'],
+    name: ['Business name', '商家名称', 'Nama perniagaan'],
+    kind: ['Category', '类别', 'Kategori'],
+    day: ['Daytime', '日间', 'Siang'],
+    night: ['Overnight', '夜间', 'Malam'],
+    visible: ['Please enter text.', '请填写内容。', 'Sila masukkan teks.']
+  };
+  window.catalogLabel = key => {
+    const i = {en: 0, zh: 1, ms: 2}[window.MutiaraI18n.getLanguage()];
+    return labels[key]?.[i] ?? window.MutiaraI18n.translate(key);
+  };
+})();

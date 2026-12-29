@@ -1,14 +1,17 @@
 {
   "name": "mutiara-community-connect",
-  "version": "2.0.0-integration.1",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22.11.0"
-  },
+  "engines": { "node": ">=22.11.0" },
   "scripts": {
+    "demo": "node --experimental-sqlite scripts/rehearsal.mjs",
     "start": "node --experimental-sqlite scripts/local.mjs",
     "dev": "node --experimental-sqlite scripts/local.mjs",
-    "test": "node --experimental-sqlite --test"
-  }
+    "test": "node --experimental-sqlite --test tests/*.test.mjs",
+    "verify": "npm test && npm run build && node --experimental-sqlite --test scripts/verify-worker.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": { "qrcode-generator": "1.4.4", "jsqr": "1.4.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
 }

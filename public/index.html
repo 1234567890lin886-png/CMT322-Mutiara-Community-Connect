@@ -1,39 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0A2540">
-    <title>Home | Penang LRT Mutiara community platform</title>
+    <meta name="theme-color" content="#10243b">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <title>MUTIARA — Penang LRT Mutiara Line</title>
+    <script src="landing.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="enhanced.css">
+    <link rel="stylesheet" href="landing.css">
     <link rel="icon" href="mark.svg" type="image/svg+xml">
     <script src="i18n.js" defer></script>
     <script src="core.js" defer></script>
-    <script src="app.js" defer></script>
   </head>
-  <body data-page="index">
+  <body data-page="intro">
     <header class="site-header">
       <div class="nav-wrap">
-        <a class="brand" href="index.html" aria-label="Mutiara community platform home">
-          <span class="brand-mark" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
+        <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>
-            <strong>Mutiara Community Connect</strong>
-            <small>Penang LRT · Student demo</small>
+            <strong>Mutiara</strong>
+            <small>Penang LRT</small>
           </span>
         </a>
-        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="index.html" data-nav="index">Overview</a>
-          <a href="schedule.html" data-nav="schedule">Schedule</a>
-          <a href="access.html" data-nav="access">Access</a>
-          <a href="feedback.html" data-nav="feedback">Feedback</a>
-          <a href="tracker.html" data-nav="tracker">Cases</a>
-          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+        <nav class="intro-tools" aria-label="Main navigation">
+          <a href="schedule.html">Construction Schedule</a>
+          <a href="events.html">Briefings</a>
           <details class="language-switch">
             <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
             <div class="language-options" role="group" aria-label="Language switch">
@@ -43,170 +37,34 @@
             </div>
           </details>
         </nav>
+        <button class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
       </div>
     </header>
-    <div class="alert-strip" id="alert-strip" role="region" aria-label="Traffic notice">
-      <span class="alert-label">Sample notice</span>
-      <div class="alert-scroll">
-        <span>Sample overnight works · Jalan Sultan Azlan Shah, 22:00–05:00. <a href="schedule.html?notice=n2">View details</a></span>
+
+    <main class="intro-scene">
+      <div class="intro-waterfront" aria-hidden="true"></div>
+      <div class="intro-layout">
+        <div class="intro-copy">
+          <p class="lux-eyebrow">Penang LRT · Mutiara Line</p>
+          <h1 translate="no">MUTIARA</h1>
+          <p class="intro-stats"><span>29.67 km</span> <span>20 planned stations</span> <span>2 provisional sites</span></p>
+          <a class="button lux-primary intro-enter" href="portal.html">
+            <span>Enter platform</span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="intro-route" aria-hidden="true">
+          <canvas></canvas>
+          <span data-stop="S20" translate="no"></span>
+          <span data-stop="S31" translate="no"></span>
+          <span data-stop="S03" translate="no"></span>
+        </div>
       </div>
-      <button type="button" id="close-alert" aria-label="Dismiss traffic notice">×</button>
-    </div>
-    <main>
-      <!-- The map and station selector share the same location data. -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow light">Penang Mutiara Line · Community Information & Feedback Platform</div>
-            <h1>Changes on the road<br><em>affect your daily journey.</em></h1>
-            <p>Find construction updates, diversions and shop access information from KOMTAR to Bayan Baru, or submit community feedback.</p>
-            <form id="hero-search" class="hero-search" role="search">
-              <label class="sr-only" for="search-place">Search station or road</label>
-              <input id="search-place" type="search" list="places-list" placeholder="Search by station or road" required>
-              <datalist id="places-list"></datalist>
-              <button type="submit">Search notices </button>
-            </form>
-            <div class="hero-actions">
-              <a class="button orange" href="schedule.html">Check construction impacts</a>
-            </div>
-          </div>
-          <div class="hero-visual real-map-panel" aria-label="Penang road map with six clickable sample community locations">
-            <img class="real-map-image" src="penang-community-map.svg" alt="Real road map from George Town to Bayan Baru, Penang">
-            <div class="map-caption">
-              <strong>Mutiara Line</strong>
-              <span>Real roads · approximate community locations</span>
-            </div>
-            <div class="map-pins" role="group" aria-label="Choose a community location on the map">
-              <button class="map-pin label-left" type="button" data-map-station="komtar" style="--x:72.55%;--y:18.59%" aria-label="View status around KOMTAR">
-                <span class="pin-dot"></span>
-                <span class="pin-label">KOMTAR</span>
-              </button>
-              <button class="map-pin" type="button" data-map-station="macallum" style="--x:72.97%;--y:22.83%" aria-label="View status around Macallum">
-                <span class="pin-dot"></span>
-                <span class="pin-label">MACALLUM</span>
-              </button>
-              <button class="map-pin label-left" type="button" data-map-station="sri-pinang"
-                style="--x:70.60%;--y:32.06%" aria-label="View status around Bandar Sri Pinang">
-                <span class="pin-dot"></span>
-                <span class="pin-label">SRI PINANG</span>
-              </button>
-              <button class="map-pin" type="button" data-map-station="jelutong" style="--x:58.69%;--y:40.20%" aria-label="View status around Jelutong">
-                <span class="pin-dot"></span>
-                <span class="pin-label">JELUTONG</span>
-              </button>
-              <button class="map-pin label-left" type="button" data-map-station="usm" style="--x:48.68%;--y:63.94%" aria-label="View status around Gelugor / USM">
-                <span class="pin-dot"></span>
-                <span class="pin-label">USM</span>
-              </button>
-              <button class="map-pin" type="button" data-map-station="bayan-baru" style="--x:32.03%;--y:89.78%" aria-label="View status around Bayan Baru">
-                <span class="pin-dot"></span>
-                <span class="pin-label">BAYAN BARU</span>
-              </button>
-            </div>
-            <p id="map-selection-status" class="sr-only" aria-live="polite"></p>
-            <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
-          </div>
-        </div>
-      </section>
-      <section class="stats container" aria-label="Platform statistics">
-        <div>
-          <strong><span data-counter="6" data-pad="2">06</span></strong>
-          <span>Locations along the line</span>
-        </div>
-        <div>
-          <strong><span data-counter="6" data-pad="2">04</span></strong>
-          <span>Sample construction notices</span>
-        </div>
-        <div>
-          <strong><span data-counter="3">03</span></strong>
-          <span>Sample pedestrian access updates</span>
-        </div>
-        <div>
-          <strong><span data-counter="3">03</span></strong>
-          <span>Local businesses</span>
-        </div>
-      </section>
-      <!-- Map clicks scroll here and select the matching station. -->
-      <section class="section container" id="stations">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">CORRIDOR STATUS</span>
-            <h2>Community location overview</h2>
-            <p>Select a location to see sample construction and access updates. Reference time: 2026-11-02 23:00 MYT.</p>
-          </div>
-          <a class="text-link" href="schedule.html">All construction notices ↗</a>
-        </div>
-        <div class="route-panel">
-          <div class="station-line" id="station-line" role="tablist" aria-label="Location selection"></div>
-          <div class="station-detail" id="station-detail" role="tabpanel" aria-live="polite"></div>
-        </div>
-        <section class="station-access" id="station-access" aria-labelledby="station-access-title">
-          <div class="section-head">
-            <div>
-              <h2 id="station-access-title">Access at this station</h2>
-              <p id="access-station-name" aria-live="polite"></p>
-            </div>
-          </div>
-          <div class="station-access-grid" id="station-access-cards"></div>
-        </section>
-      </section>
-      <section class="section container quick-section">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">YOUR NEXT STEP</span>
-            <h2>What do you need now?</h2>
-          </div>
-        </div>
-        <div class="quick-grid">
-          <a class="quick-card" href="schedule.html">
-            <span class="quick-index">01 / PLAN</span>
-            <span class="quick-icon" aria-hidden="true">↗</span>
-            <h3>Construction and road closures</h3>
-            <p>Filter sample construction notices by location, impact and time.</p>
-            <span class="card-link">View schedule →</span>
-          </a>
-          <a class="quick-card" href="access.html">
-            <span class="quick-index">02 / ACCESS</span>
-            <span class="quick-icon" aria-hidden="true">↗</span>
-            <h3>Walking routes and shop access</h3>
-            <p>View sample walking routes, shop entrances and parking information.</p>
-            <span class="card-link">View guide →</span>
-          </a>
-          <a class="quick-card" href="feedback.html">
-            <span class="quick-index">03 / SPEAK UP</span>
-            <span class="quick-icon" aria-hidden="true">↗</span>
-            <h3>Report a community issue</h3>
-            <p>Submit an issue in minutes and get a trackable case ID.</p>
-            <span class="card-link">Start a report →</span>
-          </a>
-          <a class="quick-card" href="tracker.html">
-            <span class="quick-index">04 / FOLLOW UP</span>
-            <span class="quick-icon" aria-hidden="true">↗</span>
-            <h3>Track case progress</h3>
-            <p>Track your feedback and read progress updates.</p>
-            <span class="card-link">Track a case →</span>
-          </a>
-        </div>
-      </section>
+      <a class="intro-credit" href="credits.txt" aria-label="Credits">© OpenStreetMap contributors</a>
     </main>
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="footer-brand" href="index.html">Mutiara Community Connect</a>
-          <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
-        </div>
-        <nav aria-label="Footer navigation">
-          <a href="index.html">Line Overview</a>
-          <a href="schedule.html">Construction Schedule</a>
-          <a href="access.html">Access Guide</a>
-          <a href="feedback.html">Submit Feedback</a>
-          <a href="tracker.html">Case Tracking</a>
-        </nav>
-      </div>
-      <div class="container footer-bottom">
-        <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
-        <a href="credits.txt">Credits</a>
-      </div>
-    </footer>
   </body>
 </html>

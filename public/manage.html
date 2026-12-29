@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0A2540">
+    <title>Manage updates | Mutiara Community Connect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="manage.css">
+    <link rel="stylesheet" href="enhanced.css">
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <script src="i18n.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="manage-i18n.js" defer></script>
+    <script src="manage.js" defer></script>
+    <script src="fx.js" defer></script>
+  </head>
+  <body data-page="manage">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>Mutiara Community Connect</strong><small>Penang LRT · Student demo</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="portal.html" data-nav="portal">Overview</a>
+          <a href="schedule.html" data-nav="schedule">Schedule</a>
+          <a href="access.html" data-nav="access">Access</a>
+          <a href="feedback.html" data-nav="feedback">Feedback</a>
+          <a href="tracker.html" data-nav="tracker">Cases</a>
+          <a href="events.html" data-nav="events">Briefings</a>
+          <a href="manage.html" data-nav="manage" hidden>Manage</a>
+          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+          <details class="language-switch">
+            <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
+            <div class="language-options" role="group" aria-label="Language switch">
+              <button type="button" data-lang="zh" aria-label="Chinese" title="Chinese" aria-pressed="false">ZH</button>
+              <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ms" aria-label="Bahasa Melayu" title="Bahasa Melayu" aria-pressed="false">BM</button>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <main class="container manage">
+      <section class="page-intro">
+        <span class="eyebrow" data-copy="admin">Administration</span>
+        <h1 data-copy="title">Community updates</h1>
+        <p id="manage-hint" role="status" data-copy="loading">Checking access…</p>
+        <a class="text-link" id="manage-sign-in" href="login.html" hidden>Sign in</a>
+      </section>
+      <section id="manage-panel" hidden aria-labelledby="manage-heading">
+        <div id="catalog-types" role="group" aria-label="Content"></div>
+        <div class="catalog-actions">
+          <label class="catalog-filter"><span data-copy="station">Station</span>
+            <select id="catalog-station"></select>
+          </label>
+          <label class="catalog-filter"><span data-copy="search">Search</span>
+            <input type="search" id="catalog-search" maxlength="120" autocomplete="off">
+          </label>
+          <button class="button teal" type="button" id="add-item"></button>
+        </div>
+        <div class="catalog-summary">
+          <h2 id="manage-heading" aria-live="polite"></h2>
+          <a class="text-link" id="public-view" target="_blank" rel="noopener"></a>
+        </div>
+        <p id="catalog-status" role="status" tabindex="-1"></p>
+        <ul id="catalog-list"></ul>
+        <p id="catalog-empty" class="empty-state" hidden></p>
+      </section>
+    </main>
+    <dialog id="catalog-dialog" aria-labelledby="editor-title" aria-describedby="editor-hint">
+      <form id="catalog-form">
+        <header class="editor-heading">
+          <h2 id="editor-title"></h2>
+          <p id="editor-hint"></p>
+        </header>
+        <div id="editor-fields"></div>
+        <div class="editor-footer">
+          <p id="editor-error" role="alert"></p>
+          <button type="button" class="button subtle" id="cancel-edit" data-copy="cancel">Cancel</button>
+          <button type="submit" class="button teal" id="save-edit"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

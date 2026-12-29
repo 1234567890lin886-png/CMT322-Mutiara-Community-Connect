@@ -1,3 +1,4 @@
+import {network} from '../public/network.js';
 // Case ownership and update versions are stored separately from the timeline.
 // Identity, timestamps and status are always assigned on the server.
 const reporterRoles = ['Resident', 'Commuter', 'Local Business Owner', 'Other Public'];
@@ -151,10 +152,11 @@ async function exportCases(db) {
     "json_extract(data,'$.department') AS department, json_extract(data,'$.created') AS created,",
     "json_extract(data,'$.updated') AS updated FROM tickets ORDER BY created DESC",
   ].join(' ')).all();
+  const labels = new Map(network.map(s => [s.id,s.code+' '+s.name+(s.provisional?' (provisional)':'')]));
   const rows = [
     ['Case ID', 'Example', 'Station', 'Category', 'Urgency', 'Stage', 'Department', 'Created (ISO)', 'Updated (ISO)'],
     ...results.map(row => [
-      row.id, row.example ? 'Yes' : 'No', row.station, categories.get(row.category), urgencies.get(row.urgency),
+      row.id, row.example ? 'Yes' : 'No', labels.get(row.station) || row.station, categories.get(row.category), urgencies.get(row.urgency),
       stages[row.status], row.department || 'Unassigned', row.created, row.updated,
     ]),
   ];

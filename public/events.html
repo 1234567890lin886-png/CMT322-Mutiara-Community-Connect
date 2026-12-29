@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0A2540">
+    <title>Community briefings | Mutiara Community Connect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="events.css">
+    <link rel="stylesheet" href="enhanced.css">
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <script src="i18n.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="/vendor/qrcode.js" defer></script>
+    <script src="/vendor/jsqr.js" defer></script>
+    <script src="events-i18n.js" defer></script>
+    <script src="briefing-ui.js" defer></script>
+    <script src="events.js" defer></script>
+    <script src="fx.js" defer></script>
+  </head>
+  <body data-page="events">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>Mutiara Community Connect</strong><small>Penang LRT · Student demo</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="portal.html" data-nav="portal">Overview</a>
+          <a href="schedule.html" data-nav="schedule">Schedule</a>
+          <a href="access.html" data-nav="access">Access</a>
+          <a href="feedback.html" data-nav="feedback">Feedback</a>
+          <a href="tracker.html" data-nav="tracker">Cases</a>
+          <a href="events.html" data-nav="events">Briefings</a>
+          <a href="manage.html" data-nav="manage" hidden>Manage</a>
+          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+          <details class="language-switch">
+            <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
+            <div class="language-options" role="group" aria-label="Language switch">
+              <button type="button" data-lang="zh" aria-label="Chinese" title="Chinese" aria-pressed="false">ZH</button>
+              <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ms" aria-label="Bahasa Melayu" title="Bahasa Melayu" aria-pressed="false">BM</button>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+    <main class="container briefings">
+      <div class="page-intro">
+        <h1 data-label="heading">Community briefings</h1>
+        <p data-label="intro">Meet the Mutiara Line team and ask about works near you. All times are in Penang local time (MYT).</p>
+      </div>
+      <div id="ev-live" data-label="liveUpdates" role="status"></div>
+      <div id="ev-inbox" hidden></div>
+      <!-- Innovative Feature: Live SVG Staff Analytics Dashboard -->
+      <section id="ev-analytics" class="mcc-analytics" hidden aria-label="Briefings analytics dashboard"></section>
+      <div class="ev-bar">
+        <strong data-label="schedule">Briefing schedule</strong>
+        <div class="ev-actions">
+          <button type="button" class="button subtle" id="ev-refresh" data-label="refresh">Refresh</button>
+          <button type="button" class="button subtle" id="ev-export" data-label="export" hidden>Export attendance CSV</button>
+          <button type="button" class="button subtle" id="ev-print" data-label="print" hidden>Print report / Save PDF</button>
+          <button type="button" class="button teal" id="ev-new" data-label="create" hidden>Add briefing</button>
+        </div>
+      </div>
+      <p id="ev-status" tabindex="-1" role="status">Loading…</p>
+      <div id="ev-schedule"></div>
+      <section class="ev-faq" aria-labelledby="ev-faq-heading">
+        <h2 id="ev-faq-heading" data-label="faq">Registration questions</h2>
+        <details>
+          <summary data-label="signupQuestion">How do I reserve a seat?</summary>
+          <p data-label="signupAnswer"></p>
+        </details>
+        <details>
+          <summary data-label="waitQuestion">What if the briefing is full?</summary>
+          <p data-label="waitAnswer"></p>
+        </details>
+        <details>
+          <summary data-label="passQuestion">What do I show at check-in?</summary>
+          <p data-label="passAnswer"></p>
+        </details>
+      </section>
+      <p class="ev-sample" data-label="sample">Course demonstration. These sample briefings are fictional.</p>
+      <section id="ev-report" aria-labelledby="ev-report-heading"></section>
+    </main>
+    <dialog id="ev-dialog" class="ev-dialog" aria-labelledby="ev-dialog-title">
+      <div id="ev-content"></div>
+    </dialog>
+    <dialog id="ev-confirm" class="ev-dialog" aria-labelledby="ev-confirm-title">
+      <form method="dialog">
+        <h2 id="ev-confirm-title" data-label="cancelTitle">Cancel your registration?</h2>
+        <p data-label="cancelBody">You will lose your place. The next person on the waiting list will move up.</p>
+        <div class="ev-actions">
+          <button class="button subtle" value="keep" data-label="keep" autofocus>Keep registration</button>
+          <button class="button ev-danger" value="cancel" data-label="cancel">Cancel registration</button>
+        </div>
+      </form>
+    </dialog>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="footer-brand" href="portal.html">Mutiara Community Connect</a>
+          <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="portal.html">Line Overview</a>
+          <a href="schedule.html">Construction Schedule</a>
+          <a href="access.html">Access Guide</a>
+          <a href="feedback.html">Submit Feedback</a>
+          <a href="tracker.html">Case Tracking</a>
+          <a href="events.html">Briefings</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
+        <a href="credits.txt">Credits</a>
+      </div>
+    </footer>
+  </body>
+</html>

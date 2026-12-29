@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10243b">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <title>Overview | Mutiara Community Connect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="enhanced.css">
+    <link rel="stylesheet" href="geo-map.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <script src="i18n.js" defer></script>
+    <script src="core.js" defer></script>
+    <script src="events-i18n.js" defer></script>
+    <script type="module" src="app.js"></script>
+    <script src="fx.js" defer></script>
+  </head>
+  <body data-page="portal" class="minimal-lux">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>
+            <strong>Mutiara</strong>
+            <small>Penang LRT</small>
+          </span>
+        </a>
+        <button class="theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="portal.html" data-nav="portal">Overview</a>
+          <a href="schedule.html" data-nav="schedule">Schedule</a>
+          <a href="access.html" data-nav="access">Access</a>
+          <a href="feedback.html" data-nav="feedback">Feedback</a>
+          <a href="tracker.html" data-nav="tracker">Cases</a>
+          <a href="events.html" data-nav="events">Briefings</a>
+          <a href="manage.html" data-nav="manage" hidden>Manage</a>
+          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+          <details class="language-switch">
+            <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
+            <div class="language-options" role="group" aria-label="Language switch">
+              <button type="button" data-lang="zh" aria-label="Chinese" title="Chinese" aria-pressed="false">ZH</button>
+              <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ms" aria-label="Bahasa Melayu" title="Bahasa Melayu" aria-pressed="false">BM</button>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ACT 1: Calm Editorial Cinema Hero -->
+      <section class="hero lux-hero">
+        <div class="alert-strip" id="alert-strip" role="region" aria-label="Traffic notice">
+          <span class="alert-label">Notice</span>
+          <div class="alert-scroll">
+            <span>Sample overnight works · Jalan Sultan Azlan Shah, 22:00–05:00. <a href="schedule.html?notice=n2">View details</a></span>
+          </div>
+          <button type="button" id="close-alert" aria-label="Dismiss traffic notice">×</button>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="overview-copy">
+              <div class="lux-meta-row">
+                <span class="lux-eyebrow">Penang Mutiara Line</span>
+                <span class="lux-clock" id="mcc-live-clock">--:-- MYT</span>
+                <a class="replay-intro" href="index.html?intro=1">Replay intro</a>
+              </div>
+              <h1>Changes on the road<br><em>affect your daily journey.</em></h1>
+              <p>Explore sample roadworks, walking detours and briefings across 20 planned stations and 2 provisional sites.</p>
+              <form id="hero-search" class="hero-search" role="search">
+                <label class="sr-only" for="search-place">Search station or road</label>
+                <input id="search-place" type="search" list="places-list" placeholder="Code, station or road" required>
+                <datalist id="places-list"></datalist>
+                <button type="submit">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+                  <span>Search</span>
+                </button>
+              </form>
+              <div class="hero-actions">
+                <a class="button lux-primary" href="#commute-planner">Check construction impacts</a>
+                <a class="button lux-ghost" href="events.html">Community briefings</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="line-map" class="line-plan">
+            <div class="plan-head"><strong>Mutiara Line plan</strong><span>29.67 km</span></div>
+            <div class="map-tabs" role="group" aria-label="Map view">
+              <button id="geo-tab" type="button" aria-pressed="true">Geographic map</button>
+              <button id="plan-tab" type="button" aria-pressed="false">Line diagram</button>
+            </div>
+            <div id="geo-panel">
+              <div class="geo-frame">
+                <div id="geo-view" tabindex="0" role="group" aria-label="Drag to pan. Use the mouse wheel or the plus and minus keys to zoom.">
+                  <svg id="geo-svg" aria-hidden="true" preserveAspectRatio="none"></svg>
+                  <span class="geo-north" aria-hidden="true">N</span>
+                  <span id="geo-scale" translate="no"></span>
+                </div>
+                <div class="geo-tools">
+                  <button id="geo-plus" aria-label="Zoom in" title="Zoom in" type="button">+</button>
+                  <button id="geo-minus" aria-label="Zoom out" title="Zoom out" type="button">−</button>
+                  <button id="geo-fit" aria-label="Show entire line" title="Show entire line" type="button">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                  </button>
+                </div>
+                <div class="geo-credit" translate="no"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+              </div>
+              <div id="geo-trip" hidden><strong id="geo-pair" translate="no"></strong><button type="button" id="geo-clear">Show entire line</button></div>
+              <div class="geo-legend"><span>Island line</span><span>Cross-sea branch</span></div>
+              <div class="geo-picker">
+                <select id="geo-select" aria-label="Select station"></select>
+                <button id="geo-focus" type="button">Locate</button>
+              </div>
+              <div class="geo-info">
+                <a id="geo-source" translate="no" target="_blank" rel="noopener"></a>
+                <button type="button" id="geo-details">Station details ↓</button>
+              </div>
+            </div>
+            <div hidden class="map-pins" role="group" aria-label="Select station"></div>
+            <div class="plan-key">
+              <span class="reserved-key">Provisional</span>
+              <span class="transfer-key">Interchange</span>
+              <a href="https://laluanmutiara.mymrt.com.my/lrt-mutiara-line/" target="_blank" rel="noopener">MRT Corp ↗</a>
+            </div>
+            <div class="plan-note"><span id="plan-caption" hidden>Schematic · Not to scale</span><span id="geo-caption">Approximate alignment and station sites. Not entrances.</span><a href="https://laluanmutiara.mymrt.com.my/wp-content/uploads/2026/02/02-PML-Table-Document_Site-Context-Plan_watermark-1.pdf#page=3" target="_blank" rel="noopener">Official site plan ↗</a></div>
+            <p id="map-selection-status" class="sr-only" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Quiet Hairline Metrics Strip anchored cleanly at bottom of Hero -->
+        <section class="stats lux-metrics container" aria-label="Platform statistics">
+          <div><strong><span data-counter="22" data-pad="2">22</span></strong><span>Sites including 2 provisional</span></div>
+          <div><strong><span data-counter="6" data-pad="2">06</span></strong><span>Sample construction notices</span></div>
+          <div><strong><span data-counter="3">03</span></strong><span>Sample pedestrian access updates</span></div>
+          <div><strong><span data-counter="4">04</span></strong><span>Local businesses</span></div>
+        </section>
+      </section>
+
+      <!-- ACT 2: Unified Minimalist Corridor Explorer + Inline 24H Time Scrubber -->
+      <section class="container lux-section" id="stations">
+        <aside id="briefing-venue" hidden aria-live="polite"></aside>
+        <div class="lux-section-head">
+          <div>
+            <span class="eyebrow">Corridor overview</span>
+            <h2>Station information</h2>
+          </div>
+          
+          <div id="sim-mount" class="lux-sim-inline"></div>
+        </div>
+
+        <div class="route-panel lux-panel">
+          <div class="station-directory">
+            <div class="station-tools">
+              <label class="station-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="station-filter" type="search" aria-label="Search by station name or code" placeholder="Name or code" autocomplete="off" aria-controls="station-line">
+                <output id="station-count" for="station-filter"></output>
+              </label>
+              <button type="button" id="station-toggle" aria-label="Select station" aria-controls="station-options" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </button>
+            </div>
+            <div id="station-options">
+              <div id="station-line" role="tablist" aria-orientation="vertical" aria-label="Select station"></div>
+              <div id="station-empty" hidden>
+                <p role="status">No matching stations</p>
+                <button type="button">Show all stations</button>
+              </div>
+              <div class="station-paging">
+                <span>Active sample notice</span>
+                <button type="button" id="station-up" aria-controls="station-line" aria-label="Scroll up one page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+                </button>
+                <button type="button" id="station-down" aria-controls="station-line" aria-label="Scroll down one page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="station-detail" id="station-detail" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <section class="station-access lux-access" id="station-access" aria-labelledby="station-access-title">
+          <div class="lux-subhead">
+            <h3 id="station-access-title">Access at this station</h3>
+            <p id="access-station-name" aria-live="polite"></p>
+          </div>
+          <div class="station-access-grid" id="station-access-cards"></div>
+        </section>
+      </section>
+
+      <!-- ACT 3: Sleek Single-Row Trip Impact Check + Quiet Architectural Directory -->
+      <section class="container lux-section lux-section-last">
+        <div class="commute-planner lux-commute" id="commute-planner" aria-labelledby="commute-title">
+          <div class="commute-head">
+            <div>
+              <span class="eyebrow">Trip check</span>
+              <h2 id="commute-title">Check construction impacts along your trip</h2>
+            </div>
+            <a class="text-link" href="schedule.html">All construction notices ↗</a>
+          </div>
+          <p class="plan-disclaimer">Planned line, not yet in service. Sample time windows use 2 November 2026.</p>
+          <form class="commute-controls" id="commute-form">
+            <label>From station<select id="commute-from"></select></label>
+            <label>To station<select id="commute-to"></select></label>
+            <label>Travel window (MYT)
+              <select id="commute-window">
+                <option value="2026-11-02T23:00">Overnight · 23:00 MYT</option>
+                <option value="2026-11-02T09:30">Morning peak · 09:30 MYT</option>
+                <option value="2026-11-02T17:30">Evening peak · 17:30 MYT</option>
+                <option value="all">All scheduled notices</option>
+              </select>
+            </label>
+            <button class="button lux-primary" type="submit">Assess trip</button>
+          </form>
+          <div class="commute-result" id="commute-result" aria-live="polite"></div>
+        </div>
+
+        <div class="quick-grid lux-directory" aria-label="Quick navigation">
+          <a class="quick-card" href="schedule.html">
+            <span class="quick-index">01</span>
+            <h3>Construction and road closures</h3>
+            <p>Filter notices by station, impact and time.</p>
+            <span class="card-link">View schedule →</span>
+          </a>
+          <a class="quick-card" href="access.html">
+            <span class="quick-index">02</span>
+            <h3>Walking routes and shop access</h3>
+            <p>Safe walkways, entrances and temporary parking.</p>
+            <span class="card-link">View guide →</span>
+          </a>
+          <a class="quick-card" href="feedback.html">
+            <span class="quick-index">03</span>
+            <h3>Report a community issue</h3>
+            <p>Submit an issue and receive a trackable case ID.</p>
+            <span class="card-link">Start a report →</span>
+          </a>
+          <a class="quick-card" href="tracker.html">
+            <span class="quick-index">04</span>
+            <h3>Track case progress</h3>
+            <p>Follow verification and agency responses.</p>
+            <span class="card-link">Track a case →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="footer-brand" href="portal.html">Mutiara Community Connect</a>
+          <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="portal.html">Line Overview</a>
+          <a href="schedule.html">Construction Schedule</a>
+          <a href="access.html">Access Guide</a>
+          <a href="feedback.html">Submit Feedback</a>
+          <a href="tracker.html">Case Tracking</a>
+          <a href="events.html">Briefings</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
+        <a href="credits.txt">Credits</a>
+      </div>
+    </footer>
+  </body>
+</html>

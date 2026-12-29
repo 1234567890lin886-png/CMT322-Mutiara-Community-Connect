@@ -8,9 +8,10 @@ import {handle,protect,prepare} from '../server/api.js';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 
-const port=Number(process.env.PORT||3228);
+const port=Number(process.env.PORT||3229);
 const home=process.env.MCC_DATA||'.data';
-mkdirSync(home,{recursive:true});
+process.umask(0o077);
+mkdirSync(home,{recursive:true,mode:0o700});
 const secrets=home+'/local-accounts.txt';
 if(!existsSync(secrets)){
   const key=()=>randomBytes(18).toString('base64url');
@@ -37,14 +38,22 @@ async function serve(req) {
 createServer(async (req,out)=>{
   try{
     const response=await serve(req);
-    out.writeHead(response.status,Object.fromEntries(response.headers.entries()));
+    const headers=Object.fromEntries(response.headers.entries());
+    const setCookies=response.headers.getSetCookie?.()||[];
+    if(setCookies.length) headers['set-cookie']=setCookies;
+    out.writeHead(response.status,headers);
     out.end(Buffer.from(await response.arrayBuffer()));
   }catch(e){
     console.error(e.message);
     if(!out.headersSent) out.writeHead(500);
     out.end('Unable to serve page.');
   }
+}).on('error', error=>{
+  if(error.code!=='EADDRINUSE') throw error;
+  console.error('Port '+port+' is already in use. Stop the earlier server or choose a different PORT.');
+  env.DB.close();
+  process.exitCode=1;
 }).listen(port,'127.0.0.1',()=>{
-  console.log('Mutiara Community Connect  http://127.0.0.1:'+port+'/');
+  console.log('Mutiara Community Connect (Enhanced)  http://127.0.0.1:'+port+'/');
   console.log('Local staff sign-in details: '+secrets);
 });

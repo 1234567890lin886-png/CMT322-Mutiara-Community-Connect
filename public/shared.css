@@ -1,6 +1,6 @@
 /* A compact line-map masthead leaves room for staff controls at desktop widths. */
 [hidden]{display:none!important}
-.nav-wrap{width:min(1300px,calc(100% - 48px))}
+.nav-wrap{width:min(1320px,calc(100% - 48px))}
 .main-nav>a{padding-inline:10px}
 .brand small{font-size:12px;letter-spacing:.04em}
 #system-message{padding:1rem 5%;background:#fff2e5;color:#802f0a;text-align:center}
@@ -15,7 +15,7 @@
 .account-page .form-card{max-width:520px}
 .demo-info{font-size:.875rem;line-height:1.55;color:#526479;margin-top:.75rem}
 .notice-card h2,.access-item h3,.business-card h3,.notice-card p,.ticket-result-card p{overflow-wrap:anywhere}
-@media (min-width:1161px) and (max-width:1350px){
+@media (min-width:1161px) and (max-width:1380px){
   .nav-wrap{gap:10px}
   .main-nav>a{padding-inline:7px;font-size:.875rem}
   .brand strong{font-size:1rem}
@@ -29,7 +29,7 @@
   .main-nav>a{font-size:1rem}
 }
 @media (max-width:370px){.brand small{display:none}.brand strong{max-width:165px}}
-@media print{.site-header,.alert-strip,.site-footer,.review-filters,.view-switch{display:none!important}}
+@media print{.site-header,.alert-strip,.site-footer,.review-filters,.view-switch,.mcc-analytics,.commute-planner{display:none!important}}
 
 #ev-report,.ev-row,.ev-faq,.briefings,.ev-dialog{overflow-wrap:anywhere}
 #ev-schedule .ev-location{line-height:1.4}

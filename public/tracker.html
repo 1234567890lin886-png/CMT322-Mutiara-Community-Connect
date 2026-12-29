@@ -1,39 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0A2540">
   <title>Tracker | Penang LRT Mutiara community platform</title>
   <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="shared.css">
-    <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="enhanced.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <script src="i18n.js" defer></script>
   <script src="core.js" defer></script>
-    <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
+  <script src="fx.js" defer></script>
 </head>
 <body data-page="tracker">
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="Mutiara community platform home">
-        <span class="brand-mark" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        <span>
-          <strong>Mutiara Community Connect</strong>
-          <small>Penang LRT · Student demo</small>
-        </span>
+      <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Mutiara Community Connect</strong><small>Penang LRT · Student demo</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="index.html" data-nav="index">Overview</a>
+        <a href="portal.html" data-nav="portal">Overview</a>
         <a href="schedule.html" data-nav="schedule">Schedule</a>
         <a href="access.html" data-nav="access">Access</a>
         <a href="feedback.html" data-nav="feedback">Feedback</a>
         <a href="tracker.html" data-nav="tracker">Cases</a>
-          <a href="login.html" data-nav="login" data-account-link>Sign in</a>
+        <a href="events.html" data-nav="events">Briefings</a>
+        <a href="manage.html" data-nav="manage" hidden>Manage</a>
+        <a href="login.html" data-nav="login" data-account-link>Sign in</a>
         <details class="language-switch">
           <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
           <div class="language-options" role="group" aria-label="Language switch">
@@ -45,8 +42,6 @@
       </nav>
     </div>
   </header>
-
-
   <div class="alert-strip" id="alert-strip" role="region" aria-label="Traffic notice">
     <span class="alert-label">Sample notice</span>
     <div class="alert-scroll">
@@ -54,20 +49,17 @@
     </div>
     <button type="button" id="close-alert" aria-label="Dismiss traffic notice">×</button>
   </div>
-
   <main>
     <section class="page-intro container">
       <div class="eyebrow">ISSUE TRACKER</div>
       <h1>Every report gets a response.</h1>
       <p>Enter a case ID to check progress.</p>
     </section>
-
     <section class="container section-tight">
       <div class="view-switch" role="tablist" aria-label="Case views">
         <button id="view-public" type="button" role="tab" aria-selected="true" aria-controls="public-panel">Case lookup</button>
         <button hidden id="view-admin" type="button" role="tab" aria-selected="false" aria-controls="admin-panel">Review workspace</button>
       </div>
-
       <div id="public-panel" role="tabpanel" aria-labelledby="view-public">
         <form id="ticket-search" class="ticket-search" role="search">
           <label for="ticket-id">Enter a case ID</label>
@@ -86,7 +78,6 @@
         <div class="example-row" id="own-cases"></div>
         <div id="ticket-result" aria-live="polite"></div>
       </div>
-
       <div id="admin-panel" role="tabpanel" aria-labelledby="view-admin" hidden>
         <div class="admin-head">
           <div>
@@ -96,11 +87,11 @@
           </div>
         </div>
         <p id="case-totals"></p>
+        <!-- Innovative Feature: Live SVG Case Analytics Dashboard -->
+        <section id="case-analytics" class="mcc-analytics" hidden aria-label="Case analytics dashboard"></section>
         <div class="review-filters">
           <label>Filter by station
-            <select id="admin-station">
-              <option value="">All stations</option>
-            </select>
+            <select id="admin-station"><option value="">All stations</option></select>
           </label>
           <label>Filter by urgency
             <select id="admin-urgency">
@@ -140,26 +131,25 @@
       </div>
     </section>
   </main>
-
   <div id="save-toast" class="save-toast" role="status" aria-live="polite" hidden></div>
-
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a class="footer-brand" href="index.html">Mutiara Community Connect</a>
+        <a class="footer-brand" href="portal.html">Mutiara Community Connect</a>
         <p>Penang LRT Mutiara Line Community Information &amp; Feedback Platform</p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="index.html">Line Overview</a>
+        <a href="portal.html">Line Overview</a>
         <a href="schedule.html">Construction Schedule</a>
         <a href="access.html">Access Guide</a>
         <a href="feedback.html">Submit Feedback</a>
         <a href="tracker.html">Case Tracking</a>
+        <a href="events.html">Briefings</a>
       </nav>
     </div>
     <div class="container footer-bottom">
       <span>© 2026 Mutiara Community Connect · Penang LRT Mutiara Line</span>
-        <a href="credits.txt">Credits</a>
+      <a href="credits.txt">Credits</a>
     </div>
   </footer>
 </body>

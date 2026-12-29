@@ -11,3 +11,4 @@ dist/
 artifacts/
 
 *accounts*.txt
+.DS_Store

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,32 +7,29 @@
     <title>Account | Mutiara Community Connect</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="enhanced.css">
     <link rel="icon" href="mark.svg" type="image/svg+xml">
     <script src="i18n.js" defer></script>
     <script src="core.js" defer></script>
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
+    <script src="fx.js" defer></script>
   </head>
   <body data-page="login">
     <header class="site-header">
       <div class="nav-wrap">
-        <a class="brand" href="index.html" aria-label="Mutiara community platform home">
-          <span class="brand-mark" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span>
-            <strong>Mutiara Community Connect</strong>
-            <small>Penang LRT · Student demo</small>
-          </span>
+        <a class="brand" href="portal.html" aria-label="Mutiara community platform home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>Mutiara Community Connect</strong><small>Penang LRT · Student demo</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="index.html" data-nav="index">Overview</a>
+          <a href="portal.html" data-nav="portal">Overview</a>
           <a href="schedule.html" data-nav="schedule">Schedule</a>
           <a href="access.html" data-nav="access">Access</a>
           <a href="feedback.html" data-nav="feedback">Feedback</a>
           <a href="tracker.html" data-nav="tracker">Cases</a>
+          <a href="events.html" data-nav="events">Briefings</a>
+          <a href="manage.html" data-nav="manage" hidden>Manage</a>
           <a href="login.html" data-nav="login" data-account-link>Sign in</a>
           <details class="language-switch">
             <summary><span class="sr-only">Language switch </span><span class="language-current">EN</span><span class="language-chevron" aria-hidden="true"></span></summary>
@@ -48,9 +45,10 @@
     <main class="container account-page">
       <section class="form-card" aria-labelledby="account-title">
         <h1 id="account-title">Sign in</h1>
-        <p id="account-hint"></p>
+        <p id="account-hint" role="status">Connecting to the account service…</p>
+        <noscript>Enable JavaScript and open this page through the local server.</noscript>
         <p class="demo-info">Classroom demo. Use fictional details and a unique password.</p>
-        <form id="account-form">
+        <form id="account-form" method="post" hidden>
           <label class="field">
             <span>Email</span>
             <input name="email" type="email" autocomplete="username" maxlength="254" required>
@@ -60,9 +58,9 @@
             <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
           </label>
           <p id="account-error" class="error" role="alert"></p>
-          <button class="button teal" id="account-submit" type="submit">Sign in</button>
+          <button class="button teal" id="account-submit" type="submit" disabled>Sign in</button>
         </form>
-        <p><a class="text-link" id="account-switch" href="login.html?mode=register">Create a citizen account</a></p>
+        <p><a class="text-link" id="account-switch" hidden href="login.html?mode=register">Create a citizen account</a></p>
       </section>
     </main>
   </body>

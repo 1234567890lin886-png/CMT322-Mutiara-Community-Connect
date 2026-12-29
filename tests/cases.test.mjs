@@ -194,3 +194,38 @@ test('the hosted handler requires HTTPS and restricts session cookies to the hos
   assert.match(login.headers.get('Strict-Transport-Security'), /max-age=[1-9]/);
   assert.match(login.headers.get('Cache-Control'), /no-store/);
 });
+
+test('Local Enhanced cookies stay separate from Review and other ports', async t => {
+  const db=localDatabase(':memory:');
+  t.after(()=>db.close());
+  for (const port of [3229,3230]) {
+    const url='http://127.0.0.1:'+port;
+    const env={DB:db,LOCAL:true,ITERATIONS:1};
+    const init=await handle(new Request(url+'/api/bootstrap'),env);
+    const guest=init.headers.getSetCookie()[0].split(';')[0];
+    assert.ok(guest.startsWith('guest-enhanced-'+port+'='));
+    const login=await handle(new Request(url+'/api/register',{
+      method:'POST',headers:{Origin:url,Cookie:guest,'Content-Type':'application/json',
+        'X-CSRF-Token':(await init.json()).csrf},
+      body:JSON.stringify({email:'student'+port+'@example.test',password:'test-only-pass'})
+    }),env);
+    assert.equal(login.status,200);
+    const session=login.headers.getSetCookie()[0].split(';')[0];
+    assert.ok(session.startsWith('mcc-enhanced-'+port+'='));
+    const other=await handle(new Request('http://127.0.0.1:3228/api/bootstrap',{headers:{Cookie:session}}),env);
+    assert.equal((await other.json()).user,null);
+  }
+});
+
+test('Passive inbox updates never extend a session or disclose data after expiry',async t=>{
+  const env=environment(t), c=await browser(env);
+  const {user}=await c.json('register',account);
+  const before=Math.floor(Date.now()/1000)-60;
+  await env.DB.prepare('UPDATE sessions SET last_seen=?').bind(before).run();
+  assert.equal((await c.json('events?watch=1')).viewer,user.id);
+  assert.equal(await env.DB.prepare('SELECT last_seen FROM sessions').first('last_seen'),before);
+  await env.DB.prepare('UPDATE sessions SET last_seen=?').bind(before-IDLE).run();
+  const expired=await c.json('events?watch=1');
+  assert.equal(expired.viewer,null);
+  assert.deepEqual(expired.messages,[]);
+});

@@ -1,3 +1,31 @@
-Mutiara Community Connect demonstration
-Part A artwork and photographs supplied in the project archive.
-Map data © OpenStreetMap contributors. https://www.openstreetmap.org/copyright
+Mutiara Community Connect (Enhanced Edition v2.2)
+The daylight and twilight waterfront views and the station background are concept illustrations for this coursework. They do not depict an operating line.
+Original schematic based on MRT Corp's revised Penang Mutiara Line plan.
+https://laluanmutiara.mymrt.com.my/lrt-mutiara-line/
+https://www.mymrt.com.my/wp-content/uploads/2026/02/PML-PI-Notice-BW-ENG-1.pdf
+https://laluanmutiara.mymrt.com.my/wp-content/uploads/2026/02/02-PML-Table-Document_Site-Context-Plan_watermark-1.pdf#page=3
+https://laluanmutiara.mymrt.com.my/faqs/
+Chinese labels are local search aids. Road associations, notices and community records are coursework examples.
+
+qrcode-generator 1.4.4 — Copyright (c) 2009 Kazuhiko Arase (MIT License)
+https://www.npmjs.com/package/qrcode-generator
+
+jsQR 1.4.0 — Apache License, Version 2.0
+https://www.npmjs.com/package/jsqr
+
+esbuild 0.25.12 — MIT License
+https://esbuild.github.io/
+
+Offline geographic map and route
+© OpenStreetMap contributors, Open Database License 1.0
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+OpenFreeMap vector data (2026-12-20) · https://openfreemap.org/
+OpenMapTiles schema · https://openmaptiles.org/
+Geofabrik Malaysia, Singapore and Brunei extract (2026-12-26)
+https://download.geofabrik.de/asia/malaysia-singapore-brunei/
+OSM ways https://www.openstreetmap.org/way/1409225088 and https://www.openstreetmap.org/way/1482584315
+Station node IDs and derived route geometry are included in geography.js under ODbL 1.0.
+The local SVG is a generalized map drawing. The station markers are approximate.
+MRT Corp Segment 2 EIA Executive Summary, overview maps on PDF pages 5 and 6
+https://laluanmutiara.mymrt.com.my/wp-content/uploads/2026/03/EIA-PML-SEGMENT-2-EXECUTIVE-SUMMARY-DAN-RINGKASAN-EKSEKUTIF.pdf#page=5
